@@ -1,0 +1,12 @@
+name = "moeinbon-music"
+main = "src/index.js"
+compatibility_date = "2026-12-16"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "moeinbon-music"
+database_id = "1b446a83-22c9-4e6e-a70b-c645e55f305a"

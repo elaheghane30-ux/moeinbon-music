@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورود مدیریت | معین‌بن</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:flex;
+  align-items:center;justify-content:center;
+  background:#0e192b;color:white;
+  font-family:Tahoma,sans-serif;padding:20px
+}
+.login{
+  width:100%;max-width:420px;padding:35px 25px;
+  background:#1d2e49;border:1px solid #dcb653;
+  border-radius:18px;text-align:center
+}
+h1{color:#e8c16c}
+input{
+  display:block;width:100%;padding:14px;
+  margin:15px 0;border:1px solid #64748b;
+  border-radius:9px;background:#101d31;
+  color:white;font-size:15px
+}
+button{
+  width:100%;padding:14px;border:0;
+  border-radius:9px;background:#dcb653;
+  color:#17243a;font-size:16px;
+  font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.6;cursor:wait}
+#message{color:#f2c66d;line-height:2}
+a{color:#e8c16c;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="login">
+  <h1>👑 معین‌بن</h1>
+  <h2>ورود مدیریت</h2>
+  <p>فقط مدیر مجاز به ورود است.</p>
+
+  <form id="loginForm">
+    <input id="username" type="text"
+      placeholder="نام کاربری مدیر"
+      autocomplete="username" required>
+
+    <input id="password" type="password"
+      placeholder="رمز عبور"
+      autocomplete="current-password" required>
+
+    <button id="loginButton" type="submit">
+      ورود به پنل مدیریت
+    </button>
+  </form>
+
+  <p id="message" role="status"></p>
+  <a href="/">بازگشت به سایت</a>
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const button = document.getElementById("loginButton");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  button.disabled = true;
+  message.textContent = "در حال بررسی اطلاعات...";
+
+  try {
+    const response = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      credentials: "same-origin",
+      body: JSON.stringify({
+        username: document.getElementById("username").value,
+        password: document.getElementById("password").value
+      })
+    });
+
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      message.textContent = "ورود موفق بود! در حال انتقال به پنل مدیریت...";
+form.reset();
+
+setTimeout(() => {
+  location.href = "/dashboard.html";
+}, 500);
+    } else {
+      message.textContent = result.message || "ورود ناموفق بود.";
+    }
+  } catch (error) {
+    message.textContent = "ارتباط با سرور برقرار نشد.";
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

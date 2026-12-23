@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معین‌بن | آرشیو موسیقی</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, sans-serif;
+      background: #0e192b;
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 15px;
+      background: #192944;
+      border-bottom: 2px solid #dcb653;
+    }
+
+    header h1 {
+      color: #e8c16c;
+      margin: 0 0 10px;
+      font-size: 30px;
+    }
+
+    header p { margin: 0; color: #ddd; }
+
+    .container {
+      max-width: 1000px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+
+    .welcome, .archive {
+      background: #1d2e49;
+      border-radius: 17px;
+      padding: 25px;
+      margin-bottom: 24px;
+    }
+
+    .welcome {
+      text-align: center;
+    }
+
+    .welcome h2 { color: #e8c16c; }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .main-button {
+      background: #dcb653;
+      color: #17243a;
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 25px;
+      font-weight: bold;
+    }
+
+    .search {
+      width: 100%;
+      padding: 14px;
+      margin: 18px 0;
+      border-radius: 10px;
+      border: 1px solid #536783;
+      background: #101d31;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 15px 0 25px;
+    }
+
+    .category {
+      padding: 10px 17px;
+      border-radius: 20px;
+      border: 1px solid #dcb653;
+      background: transparent;
+      color: #e8c16c;
+    }
+
+    .category.active {
+      background: #dcb653;
+      color: #17243a;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 45px 15px;
+      border: 1px dashed #687b99;
+      border-radius: 13px;
+      color: #c4cede;
+      line-height: 2;
+    }
+
+    .empty .music-icon { font-size: 45px; }
+
+    footer {
+      text-align: center;
+      color: #9eacc1;
+      padding: 30px 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎵 معین‌بن</h1>
+  <p>آرشیو موسیقی و آهنگ‌های منتخب</p>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h2>به معین‌بن خوش آمدید</h2>
+    <p>موسیقی مورد علاقه‌ات را در یک مکان پیدا کن.</p>
+    <button class="main-button" onclick="goToArchive()">
+      مشاهده آهنگ‌ها
+    </button>
+  </section>
+
+  <section class="archive" id="archive">
+    <h2>🎧 آرشیو آهنگ‌ها</h2>
+
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="🔍 نام آهنگ یا خواننده را جست‌وجو کن..."
+      oninput="showSongs()"
+    >
+
+    <div class="categories">
+      <button class="category active" onclick="selectCategory('همه', this)">همه</button>
+      <button class="category" onclick="selectCategory('شاد', this)">شاد</button>
+      <button class="category" onclick="selectCategory('پاپ', this)">پاپ</button>
+      <button class="category" onclick="selectCategory('سنتی', this)">سنتی</button>
+      <button class="category" onclick="selectCategory('آرام', this)">آرام</button>
+      <button class="category" onclick="selectCategory('مناسبتی', this)">مناسبتی</button>
+    </div>
+
+    <div id="songList"></div>
+  </section>
+
+</main>
+
+<footer>
+  تمام حقوق متعلق به معین‌بن است.
+</footer>
+
+<script>
+  // آهنگ‌ها بعداً از پنل مدیریت به این آرشیو اضافه می‌شوند.
+  const songs = [];
+
+  let currentCategory = "همه";
+
+  function goToArchive() {
+    document.getElementById("archive").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+
+  function selectCategory(category, button) {
+    currentCategory = category;
+
+    document.querySelectorAll(".category").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    showSongs();
+  }
+
+  function showSongs() {
+    const search = document.getElementById("search").value.trim();
+    const list = document.getElementById("songList");
+
+    const filtered = songs.filter(song => {
+      const matchesSearch =
+        song.title.includes(search) ||
+        song.artist.includes(search);
+
+      const matchesCategory =
+        currentCategory === "همه" ||
+        song.category === currentCategory;
+
+      return matchesSearch && matchesCategory;
+    });
+
+    if (filtered.length === 0) {
+      list.innerHTML = `
+        <div class="empty">
+          <div class="music-icon">🎵</div>
+          <h3>هنوز آهنگی ثبت نشده!</h3>
+          <p>به‌زودی آهنگ‌های جدید به معین‌بن اضافه می‌شوند.</p>
+        </div>
+      `;
+      return;
+    }
+
+    list.innerHTML = filtered.map(song => `
+      <div class="empty">
+        <h3>${song.title}</h3>
+        <p>${song.artist} | ${song.category}</p>
+      </div>
+    `).join("");
+  }
+
+  showSongs();
+</script>
+
+</body>
+</html>
