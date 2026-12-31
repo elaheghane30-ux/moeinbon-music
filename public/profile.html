@@ -1,237 +1,159 @@
-```html
-<!DOCTYPE html>
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>پروفایل کاربری | معین‌بن</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Tahoma, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #071426, #142b48);
-      color: #fff;
-      padding: 25px 15px;
-    }
-
-    .container {
-      max-width: 650px;
-      margin: auto;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 30px;
-    }
-
-    header h1 {
-      color: #e2bd69;
-      font-size: 23px;
-    }
-
-    header a, .back {
-      color: #e2bd69;
-      text-decoration: none;
-    }
-
-    .card {
-      background: #10233b;
-      border: 1px solid #b99449;
-      border-radius: 18px;
-      padding: 25px;
-      margin-bottom: 20px;
-      box-shadow: 0 12px 30px #0004;
-    }
-
-    .avatar {
-      width: 85px;
-      height: 85px;
-      margin: 0 auto 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: #d6ad58;
-      color: #10233b;
-      font-size: 35px;
-      font-weight: bold;
-    }
-
-    h2 {
-      text-align: center;
-      color: #e2bd69;
-      font-size: 19px;
-    }
-
-    .info {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 15px 0;
-      border-bottom: 1px solid #ffffff20;
-      font-size: 14px;
-    }
-
-    .info:last-child {
-      border-bottom: none;
-    }
-
-    .value {
-      color: #e2bd69;
-      text-align: left;
-    }
-
-    .coin-card {
-      text-align: center;
-      background: linear-gradient(135deg, #253c57, #10233b);
-    }
-
-    .coin-number {
-      color: #e2bd69;
-      font-size: 36px;
-      font-weight: bold;
-      margin: 15px 0;
-    }
-
-    .coin-card p {
-      color: #c3ccda;
-      font-size: 13px;
-    }
-
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 12px;
-      border: none;
-      border-radius: 10px;
-      background: #d6ad58;
-      color: #10233b;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .logout {
-      background: #873f48;
-      color: white;
-    }
-
-    .notice {
-      display: none;
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 9px;
-      background: #293c50;
-      color: #f1d58e;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    footer {
-      text-align: center;
-      color: #8fa1b8;
-      font-size: 12px;
-      margin-top: 25px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e192b">
+<title>پروفایل کاربری | معین‌بن</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,sans-serif}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#071426,#142b48);color:#fff;padding:22px 14px}
+.container{max-width:680px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+header h1{color:#e2bd69;font-size:23px;margin:0}
+a{color:#e2bd69;text-decoration:none}
+.card{background:#10233b;border:1px solid #b99449;border-radius:18px;padding:23px;margin-bottom:18px;box-shadow:0 12px 30px #0003}
+.avatar{width:78px;height:78px;margin:0 auto 12px;display:grid;place-items:center;border-radius:50%;background:#d6ad58;color:#10233b;font-size:32px;font-weight:bold}
+h2{text-align:center;color:#e2bd69;font-size:19px;margin:10px 0 20px}
+.info{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff20;font-size:14px}
+.info:last-child{border-bottom:0}
+.value{color:#e2bd69;text-align:left;overflow-wrap:anywhere}
+.coin-card{text-align:center;background:linear-gradient(135deg,#253c57,#10233b)}
+.coin-number{color:#e2bd69;font-size:38px;font-weight:bold;margin:14px 0}
+.coin-card p,.muted{color:#c3ccda;font-size:13px;line-height:1.9}
+button{width:100%;padding:13px;margin-top:12px;border:0;border-radius:10px;background:#d6ad58;color:#10233b;font-size:14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.logout{background:#873f48;color:white}
+.notice{display:none;margin-top:13px;padding:12px;border-radius:9px;background:#293c50;color:#f1d58e;font-size:13px;line-height:1.9;text-align:right}
+.error{color:#ffb4b4}
+footer{text-align:center;color:#8fa1b8;font-size:12px;margin:24px 0}
+</style>
 </head>
-
 <body>
-  <main class="container">
+<main class="container">
+<header>
+  <h1>معین‌بن</h1>
+  <a href="/">صفحه اصلی ←</a>
+</header>
 
-    <header>
-      <h1>معین‌بن</h1>
-      <a href="/">صفحه اصلی ←</a>
-    </header>
+<section class="card" id="profileCard">
+  <div class="avatar" id="avatar">م</div>
+  <h2>پروفایل کاربری</h2>
+  <div class="info"><span>نام کاربر</span><span class="value" id="fullName">در حال دریافت...</span></div>
+  <div class="info"><span>نام کاربری</span><span class="value" id="username">---</span></div>
+  <div class="info"><span>شماره موبایل</span><span class="value" id="mobile">---</span></div>
+  <div class="info"><span>وضعیت حساب</span><span class="value" id="status">در حال بررسی...</span></div>
+  <div class="info"><span>تاریخ عضویت</span><span class="value" id="createdAt">---</span></div>
+</section>
 
-    <section class="card">
-      <div class="avatar">م</div>
-      <h2>پروفایل کاربری</h2>
+<section class="card coin-card">
+  <h2>کیف پول آهنگی</h2>
+  <div class="coin-number" id="credits">---</div>
+  <p>موجودی سکه‌های آهنگی شما</p>
+  <button id="requestCoin">درخواست افزایش سکه آهنگی</button>
+  <div class="notice" id="coinNotice"></div>
+</section>
 
-      <div class="info">
-        <span>نام کاربر</span>
-        <span class="value">پس از ورود</span>
-      </div>
+<section class="card">
+  <h2>امکانات حساب</h2>
+  <div class="info"><span>تاریخچه آهنگ‌ها</span><span class="value">به‌زودی</span></div>
+  <div class="info"><span>دانلودهای من</span><span class="value">به‌زودی</span></div>
+  <button class="logout" id="logout">خروج از حساب</button>
+  <div class="notice" id="logoutNotice"></div>
+</section>
 
-      <div class="info">
-        <span>نام کاربری</span>
-        <span class="value">---</span>
-      </div>
+<footer>© تمامی حقوق برای معین‌بن محفوظ است.</footer>
+</main>
 
-      <div class="info">
-        <span>شماره موبایل</span>
-        <span class="value">---</span>
-      </div>
+<script>
+const $ = id => document.getElementById(id);
 
-      <div class="info">
-        <span>وضعیت حساب</span>
-        <span class="value">در انتظار اتصال سرور</span>
-      </div>
-    </section>
+function showNotice(element, message, isError=false) {
+  element.textContent = message;
+  element.style.display = "block";
+  element.classList.toggle("error", isError);
+}
 
-    <section class="card coin-card">
-      <h2>کیف پول آهنگی</h2>
-      <div class="coin-number">---</div>
-      <p>موجودی سکه پس از ورود به حساب نمایش داده می‌شود.</p>
-
-      <button id="requestCoin">
-        درخواست افزایش سکه آهنگی
-      </button>
-
-      <div class="notice" id="coinNotice">
-        برای افزایش سکه آهنگی کلمه «سکه» را به
-        @ghane_english در ایتا ارسال نمایید.
-        <br>
-        درخواست افزایش سکه در نسخه متصل به سرور ثبت خواهد شد.
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>امکانات حساب</h2>
-
-      <div class="info">
-        <span>تاریخچه آهنگ‌ها</span>
-        <span class="value">به‌زودی</span>
-      </div>
-
-      <div class="info">
-        <span>دانلودهای من</span>
-        <span class="value">به‌زودی</span>
-      </div>
-
-      <button class="logout" id="logout">
-        خروج از حساب
-      </button>
-
-      <div class="notice" id="logoutNotice">
-        خروج واقعی پس از اتصال سیستم ورود فعال خواهد شد.
-      </div>
-    </section>
-
-    <footer>
-      © تمامی حقوق برای معین‌بن محفوظ است.
-    </footer>
-
-  </main>
-
-  <script>
-    document.getElementById("requestCoin").addEventListener("click", () => {
-      document.getElementById("coinNotice").style.display = "block";
+async function loadProfile() {
+  try {
+    const response = await fetch("/api/auth/me", {
+      method: "GET",
+      credentials: "same-origin",
+      cache: "no-store"
     });
+    const data = await response.json();
 
-    document.getElementById("logout").addEventListener("click", () => {
-      document.getElementById("logoutNotice").style.display = "block";
+    if (!response.ok || !data.success || !data.user) {
+      location.replace("/login.html");
+      return;
+    }
+
+    const user = data.user;
+    $("fullName").textContent = user.full_name || "ثبت نشده";
+    $("username").textContent = user.username || "---";
+    $("mobile").textContent = user.mobile || "ثبت نشده";
+    $("status").textContent = Number(user.is_active) === 1 ? "فعال" : "غیرفعال";
+    $("credits").textContent = Number(user.credits || 0).toLocaleString("fa-IR");
+    $("createdAt").textContent = user.created_at
+      ? new Date(user.created_at.replace(" ", "T") + (user.created_at.includes("Z") ? "" : "Z")).toLocaleDateString("fa-IR")
+      : "---";
+    $("avatar").textContent = (user.full_name || user.username || "م").trim().charAt(0);
+  } catch {
+    $("fullName").textContent = "خطا در ارتباط با سرور";
+    $("status").textContent = "نامشخص";
+    showNotice($("coinNotice"), "دریافت اطلاعات حساب انجام نشد. اتصال اینترنت را بررسی کنید.", true);
+  }
+}
+
+$("requestCoin").addEventListener("click", async () => {
+  const button = $("requestCoin");
+  button.disabled = true;
+  button.textContent = "در حال ثبت درخواست...";
+  try {
+    const response = await fetch("/api/topup/request", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({})
     });
-  </script>
+    const data = await response.json();
+    showNotice($("coinNotice"), data.message || (data.success ? "درخواست ثبت شد." : "ثبت درخواست ناموفق بود."), !response.ok || !data.success);
+  } catch {
+    showNotice($("coinNotice"), "ارتباط با سرور برقرار نشد. دوباره تلاش کنید.", true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "درخواست افزایش سکه آهنگی";
+  }
+});
 
+$("logout").addEventListener("click", async () => {
+  const button = $("logout");
+  button.disabled = true;
+  try {
+    const response = await fetch("/api/auth/logout", {
+      method: "POST",
+      credentials: "same-origin"
+    });
+    if (response.ok) {
+      location.replace("/login.html");
+      return;
+    }
+    showNotice($("logoutNotice"), "خروج انجام نشد. دوباره تلاش کنید.", true);
+  } catch {
+    showNotice($("logoutNotice"), "ارتباط با سرور برقرار نشد.", true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+loadProfile();
+</script>
 </body>
 </html>
-```
+'''
+
+path = Path("/mnt/data/profile.html")
+path.write_text(html, encoding="utf-8")
+print(f"فایل profile.html آماده شد ({len(html.splitlines())} خط).")
