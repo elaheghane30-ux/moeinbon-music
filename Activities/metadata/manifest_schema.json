@@ -1,0 +1,30 @@
+
+{
+  "project": "Moeinbon Music",
+  "version": 1,
+  "description": "Audio metadata structure",
+  "required_fields": [
+    "filename",
+    "size_bytes",
+    "sha256",
+    "storage_key",
+    "status"
+  ],
+  "allowed_statuses": [
+    "ready_for_private_storage",
+    "uploaded",
+    "disabled",
+    "error"
+  ],
+  "audio": {
+    "allowed_extensions": [".mp3"],
+    "maximum_size_mb": 25,
+    "public_access": false
+  },
+  "access_rules": {
+    "coin_cost": 2,
+    "access_duration_minutes": 15,
+    "maximum_listens": 5,
+    "maximum_downloads": 2
+  }
+}
