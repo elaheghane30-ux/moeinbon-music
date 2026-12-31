@@ -2,172 +2,172 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مدیریت کاربران | معین‌بن</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Tahoma, sans-serif;
-      background: #071426;
-      color: #fff;
-      padding: 22px;
-    }
-
-    .container { max-width: 1050px; margin: auto; }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 25px;
-    }
-
-    h1 { color: #e8c66a; font-size: 25px; }
-    .subtitle { color: #aab8ca; font-size: 13px; }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .card {
-      background: #10233b;
-      border: 1px solid #263d58;
-      border-radius: 15px;
-      padding: 19px;
-    }
-
-    .card small { color: #aab8ca; }
-
-    .number {
-      display: block;
-      color: #e8c66a;
-      font-size: 25px;
-      margin-top: 12px;
-    }
-
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    input {
-      background: #0c1c30;
-      border: 1px solid #304762;
-      color: white;
-      border-radius: 9px;
-      padding: 12px;
-      font-size: 14px;
-      min-width: 200px;
-      flex: 1;
-    }
-
-    button {
-      border: 0;
-      border-radius: 9px;
-      padding: 11px 15px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .refresh { background: #e8c66a; color: #142033; }
-    .charge { background: #1d805f; color: white; }
-    .deduct { background: #b87935; color: white; }
-    .delete { background: #a83b48; color: white; }
-
-    .table-wrap {
-      overflow-x: auto;
-      background: #10233b;
-      border: 1px solid #263d58;
-      border-radius: 15px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-    }
-
-    th, td {
-      padding: 15px 12px;
-      text-align: center;
-      border-bottom: 1px solid #263d58;
-      font-size: 13px;
-    }
-
-    th { color: #e8c66a; background: #142a44; }
-
-    .actions {
-      display: flex;
-      gap: 7px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .message {
-      color: #e8c66a;
-      margin: 15px 0;
-      font-size: 13px;
-    }
-
-    .empty {
-      text-align: center;
-      padding: 30px;
-      color: #aab8ca;
-    }
-
-    @media(max-width:600px) {
-      body { padding: 13px; }
-      h1 { font-size: 20px; }
-      .actions { flex-direction: column; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدیریت کاربران | معین‌بن</title>
+<style>
+:root {
+  --navy:#101b36;
+  --navy2:#19294b;
+  --gold:#d9b45b;
+  --bg:#f3f5fa;
+  --white:#fff;
+  --text:#202b40;
+  --muted:#778198;
+  --green:#16875c;
+  --red:#c43e4c;
+  --border:#e5e9f1;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;
+  padding:22px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.brand{font-size:23px;font-weight:bold;color:var(--gold)}
+header a{color:white;text-decoration:none;margin:5px}
+main{max-width:1200px;margin:30px auto;padding:0 16px}
+h1{font-size:25px;margin-bottom:8px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:25px}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin-bottom:22px;
+}
+.stat,.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+}
+.stat span{color:var(--muted);font-size:13px}
+.stat strong{display:block;font-size:27px;margin-top:12px;color:var(--navy)}
+.panel{overflow:hidden}
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+input{
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px;
+  font-family:inherit;
+  outline:none;
+  min-width:200px;
+  max-width:100%;
+}
+input:focus{border-color:var(--gold)}
+button{
+  border:0;
+  border-radius:8px;
+  padding:9px 12px;
+  font-family:inherit;
+  cursor:pointer;
+  font-size:12px;
+  margin:2px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--navy);color:white}
+.gold{background:var(--gold);color:#17213a}
+.green{background:#e2f5ed;color:var(--green)}
+.red{background:#fdebed;color:var(--red)}
+.gray{background:#edf0f5;color:#44516a}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{
+  padding:14px 10px;
+  text-align:right;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+th{background:#f7f8fb;color:#59657c}
+.status{
+  display:inline-block;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:11px;
+}
+.active{background:#e2f5ed;color:var(--green)}
+.inactive{background:#fdebed;color:var(--red)}
+.actions{min-width:230px}
+.empty,.message{
+  padding:22px;
+  text-align:center;
+  color:var(--muted);
+}
+.message{display:none;border-radius:10px;margin-bottom:15px}
+.message.error{display:block;background:#fdebed;color:var(--red)}
+.message.success{display:block;background:#e2f5ed;color:var(--green)}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+@media(max-width:600px){
+  header{padding:18px}
+  h1{font-size:21px}
+  .stat{padding:15px}
+}
+</style>
 </head>
-
 <body>
-  <main class="container">
 
-    <header>
-      <div>
-        <h1>مدیریت کاربران 🎵</h1>
-        <div class="subtitle">پنل مدیریت سایت معین‌بن</div>
-      </div>
+<header>
+  <div class="brand">🎵 معین‌بن</div>
+  <nav>
+    <a href="/dashboard.html">داشبورد</a>
+    <a href="/admin.html">مدیریت</a>
+  </nav>
+</header>
 
-      <button class="refresh" onclick="loadUsers()">
-        به‌روزرسانی
-      </button>
-    </header>
+<main>
+  <h1>مدیریت کاربران</h1>
+  <div class="subtitle">مدیریت حساب‌ها، موجودی سکه و وضعیت کاربران</div>
 
-    <section class="stats">
-      <div class="card">
-        <small>تعداد کاربران</small>
-        <strong class="number" id="totalUsers">۰</strong>
-      </div>
+  <div id="message" class="message"></div>
 
-      <div class="card">
-        <small>مجموع سکه کاربران</small>
-        <strong class="number" id="totalCoins">۰</strong>
-      </div>
-    </section>
+  <section class="stats">
+    <div class="stat">
+      <span>تعداد کل کاربران</span>
+      <strong id="totalUsers">۰</strong>
+    </div>
+    <div class="stat">
+      <span>مجموع سکه کاربران</span>
+      <strong id="totalCredits">۰</strong>
+    </div>
+    <div class="stat">
+      <span>حساب‌های فعال</span>
+      <strong id="activeUsers">۰</strong>
+    </div>
+    <div class="stat">
+      <span>حساب‌های غیرفعال</span>
+      <strong id="inactiveUsers">۰</strong>
+    </div>
+  </section>
 
+  <section class="panel">
     <div class="toolbar">
+      <h3>فهرست کاربران</h3>
       <input
         id="search"
+        type="search"
         placeholder="جست‌وجوی نام کاربری..."
-        oninput="renderUsers()"
+        autocomplete="off"
       >
+      <button class="primary" onclick="loadUsers()">بروزرسانی</button>
     </div>
-
-    <div id="message" class="message"></div>
 
     <div class="table-wrap">
       <table>
@@ -176,242 +176,254 @@
             <th>شناسه</th>
             <th>نام کاربری</th>
             <th>موجودی سکه</th>
+            <th>وضعیت حساب</th>
             <th>تاریخ عضویت</th>
             <th>عملیات</th>
           </tr>
         </thead>
-
-        <tbody id="usersTable">
-          <tr>
-            <td colspan="5" class="empty">
-              در حال دریافت اطلاعات...
-            </td>
-          </tr>
+        <tbody id="usersBody">
+          <tr><td colspan="6" class="empty">در حال دریافت کاربران...</td></tr>
         </tbody>
       </table>
     </div>
+    <div id="emptyState" class="empty" hidden>کاربری پیدا نشد.</div>
+  </section>
+</main>
 
-  </main>
+<footer>مدیریت کاربران سامانه معین‌بن 🎵</footer>
 
-  <script>
-    let users = [];
+<script>
+let users = [];
+let busy = false;
 
-    const fa = number =>
-      Number(number || 0).toLocaleString("fa-IR");
+const $ = id => document.getElementById(id);
 
-    function showMessage(text) {
-      document.getElementById("message").textContent = text;
+function faNumber(value) {
+  return Number(value || 0).toLocaleString("fa-IR");
+}
+
+function showMessage(message, type = "success") {
+  const box = $("message");
+  box.textContent = message;
+  box.className = "message " + type;
+  setTimeout(() => {
+    box.className = "message";
+  }, 4000);
+}
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    credentials: "same-origin",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {})
     }
+  });
 
-    async function api(url, options = {}) {
-      const response = await fetch(url, {
-        credentials: "same-origin",
-        ...options,
-        headers: {
-          "Content-Type": "application/json",
-          ...(options.headers || {})
-        }
-      });
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("پاسخ سرور قابل خواندن نیست.");
+  }
 
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "خطا در ارتباط با سرور");
-      }
-
-      return data;
+  if (!response.ok || !data.success) {
+    if (response.status === 401) {
+      location.href = "/admin.html";
+      throw new Error("نشست مدیر منقضی شده است.");
     }
+    throw new Error(data.message || "خطا در ارتباط با سرور.");
+  }
 
-    async function loadUsers() {
-      showMessage("در حال دریافت کاربران...");
+  return data;
+}
 
-      try {
-        const data = await api("/api/admin/users");
-        users = data.users || [];
+async function loadUsers() {
+  $("usersBody").innerHTML =
+    '<tr><td colspan="6" class="empty">در حال دریافت...</td></tr>';
 
-        document.getElementById("totalUsers").textContent =
-          fa(users.length);
+  try {
+    const data = await api("/api/admin/users");
+    users = Array.isArray(data.users) ? data.users : [];
+    updateStats();
+    renderUsers();
+  } catch (error) {
+    $("usersBody").innerHTML =
+      '<tr><td colspan="6" class="empty">دریافت کاربران ناموفق بود.</td></tr>';
+    showMessage(error.message, "error");
+  }
+}
 
-        document.getElementById("totalCoins").textContent =
-          fa(users.reduce((sum, user) =>
-            sum + Number(user.credits || 0), 0));
+function updateStats() {
+  const totalCredits = users.reduce(
+    (sum, user) => sum + Number(user.credits || 0), 0
+  );
 
-        renderUsers();
-        showMessage("اطلاعات کاربران به‌روز شد.");
+  $("totalUsers").textContent = faNumber(users.length);
+  $("totalCredits").textContent = faNumber(totalCredits);
+  $("activeUsers").textContent =
+    faNumber(users.filter(u => Number(u.is_active) === 1).length);
+  $("inactiveUsers").textContent =
+    faNumber(users.filter(u => Number(u.is_active) === 0).length);
+}
 
-      } catch (error) {
-        showMessage(error.message);
+function renderUsers() {
+  const query = $("search").value.trim().toLowerCase();
 
-        document.getElementById("usersTable").innerHTML =
-          '<tr><td colspan="5" class="empty">دریافت اطلاعات ناموفق بود.</td></tr>';
+  const filtered = users.filter(user =>
+    String(user.username).toLowerCase().includes(query)
+  );
+
+  $("emptyState").hidden = filtered.length !== 0;
+
+  if (!filtered.length) {
+    $("usersBody").innerHTML = "";
+    return;
+  }
+
+  $("usersBody").innerHTML = filtered.map(user => {
+    const active = Number(user.is_active) === 1;
+
+    const status = active
+      ? '<span class="status active">فعال</span>'
+      : '<span class="status inactive">غیرفعال</span>';
+
+    const action = active
+      ? `<button class="red" onclick="changeStatus(${user.id},0)">غیرفعال‌سازی</button>`
+      : `<button class="green" onclick="changeStatus(${user.id},1)">فعال‌سازی</button>`;
+
+    return `
+      <tr>
+        <td>${faNumber(user.id)}</td>
+        <td>${escapeHTML(user.username)}</td>
+        <td>${faNumber(user.credits)}</td>
+        <td>${status}</td>
+        <td>${escapeHTML(user.created_at || "-")}</td>
+        <td class="actions">
+          <button class="gold" onclick="chargeUser(${user.id})">شارژ سکه</button>
+          <button class="gray" onclick="deductUser(${user.id})">کاهش سکه</button>
+          ${action}
+          <button class="red" onclick="deleteUser(${user.id})">حذف حساب</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+async function changeStatus(id, status) {
+  const user = users.find(u => Number(u.id) === Number(id));
+  if (!user) return;
+
+  const action = status === 1 ? "فعال" : "غیرفعال";
+
+  if (!confirm(`حساب ${user.username} ${action} شود؟`)) return;
+
+  try {
+    const data = await api(`/api/admin/users/${id}/status`, {
+      method: "POST",
+      body: JSON.stringify({ is_active: status })
+    });
+
+    showMessage(data.message);
+    await loadUsers();
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+}
+
+async function chargeUser(id) {
+  const amount = Number(prompt("تعداد سکه برای شارژ را وارد کنید:"));
+
+  if (!Number.isSafeInteger(amount) || amount <= 0) {
+    showMessage("مقدار سکه معتبر نیست.", "error");
+    return;
+  }
+
+  try {
+    const data = await api(`/api/admin/users/${id}/credits`, {
+      method: "POST",
+      body: JSON.stringify({ amount })
+    });
+
+    showMessage(data.message);
+    await loadUsers();
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+}
+
+async function deductUser(id) {
+  const user = users.find(u => Number(u.id) === Number(id));
+  if (!user) return;
+
+  const amount = Number(prompt(
+    `موجودی فعلی: ${user.credits} سکه\nتعداد سکه برای کاهش:`
+  ));
+
+  if (!Number.isSafeInteger(amount) || amount <= 0) {
+    showMessage("مقدار سکه معتبر نیست.", "error");
+    return;
+  }
+
+  if (amount > Number(user.credits)) {
+    showMessage("موجودی کاربر کافی نیست.", "error");
+    return;
+  }
+
+  if (!confirm(`${amount} سکه از حساب ${user.username} کم شود؟`)) {
+    return;
+  }
+
+  try {
+    const data = await api(
+      `/api/admin/users/${id}/deduct-credits`,
+      {
+        method: "POST",
+        body: JSON.stringify({ amount })
       }
-    }
+    );
 
-    function renderUsers() {
-      const query = document.getElementById("search")
-        .value.trim().toLowerCase();
+    showMessage(data.message);
+    await loadUsers();
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+}
 
-      const filtered = users.filter(user =>
-        String(user.username).toLowerCase().includes(query)
-      );
+async function deleteUser(id) {
+  const user = users.find(u => Number(u.id) === Number(id));
+  if (!user) return;
 
-      const table = document.getElementById("usersTable");
+  if (!confirm(
+    `حساب ${user.username} و اطلاعات مرتبط با آن حذف شود؟ این کار برگشت‌پذیر نیست.`
+  )) return;
 
-      if (!filtered.length) {
-        table.innerHTML =
-          '<tr><td colspan="5" class="empty">کاربری پیدا نشد.</td></tr>';
-        return;
-      }
+  try {
+    const data = await api(`/api/admin/users/${id}`, {
+      method: "DELETE"
+    });
 
-      table.innerHTML = filtered.map(user => `
-        <tr>
-          <td>${fa(user.id)}</td>
-          <td>${escapeHtml(user.username)}</td>
-          <td>${fa(user.credits)}</td>
-          <td>${escapeHtml(user.created_at || "-")}</td>
+    showMessage(data.message);
+    await loadUsers();
+  } catch (error) {
+    showMessage(error.message, "error");
+  }
+}
 
-          <td>
-            <div class="actions">
+$("search").addEventListener("input", renderUsers);
 
-              <button class="charge"
-                onclick="chargeUser(${Number(user.id)})">
-                شارژ سکه
-              </button>
-
-              <button class="deduct"
-                onclick="deductUser(${Number(user.id)})">
-                کاهش سکه
-              </button>
-
-              <button class="delete"
-                onclick="deleteUser(${Number(user.id)})">
-                حذف حساب
-              </button>
-
-            </div>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
-    }
-
-    async function chargeUser(id) {
-      const user = users.find(item => Number(item.id) === id);
-      if (!user) return;
-
-      const input = prompt(
-        `مقدار شارژ سکه برای ${user.username} را وارد کن:`
-      );
-
-      if (input === null) return;
-
-      const amount = Number(input);
-
-      if (
-        !Number.isSafeInteger(amount) ||
-        amount <= 0 ||
-        amount > 1000000
-      ) {
-        showMessage("لطفاً یک عدد صحیح مثبت تا یک میلیون وارد کن.");
-        return;
-      }
-
-      try {
-        const result = await api(`/api/admin/users/${id}/credits`, {
-          method: "POST",
-          body: JSON.stringify({ amount })
-        });
-
-        showMessage(result.message);
-        await loadUsers();
-
-      } catch (error) {
-        showMessage(error.message);
-      }
-    }
-
-    async function deductUser(id) {
-      const user = users.find(item => Number(item.id) === id);
-      if (!user) return;
-
-      const input = prompt(
-        `مقدار کاهش سکه از ${user.username} را وارد کن:`
-      );
-
-      if (input === null) return;
-
-      const amount = Number(input);
-
-      if (
-        !Number.isSafeInteger(amount) ||
-        amount <= 0 ||
-        amount > 1000000
-      ) {
-        showMessage("لطفاً یک عدد صحیح مثبت تا یک میلیون وارد کن.");
-        return;
-      }
-
-      if (amount > Number(user.credits)) {
-        showMessage("موجودی کاربر برای این کاهش کافی نیست.");
-        return;
-      }
-
-      const confirmed = confirm(
-        `آیا ${fa(amount)} سکه از حساب ${user.username} کم شود؟`
-      );
-
-      if (!confirmed) return;
-
-      try {
-        const result = await api(
-          `/api/admin/users/${id}/deduct-credits`,
-          {
-            method: "POST",
-            body: JSON.stringify({ amount })
-          }
-        );
-
-        showMessage(result.message);
-        await loadUsers();
-
-      } catch (error) {
-        showMessage(error.message);
-      }
-    }
-
-    async function deleteUser(id) {
-      const user = users.find(item => Number(item.id) === id);
-      if (!user) return;
-
-      const confirmed = confirm(
-        `آیا مطمئنی حساب کاربری «${user.username}» حذف شود؟ این عملیات قابل بازگشت نیست.`
-      );
-
-      if (!confirmed) return;
-
-      try {
-        const result = await api(`/api/admin/users/${id}`, {
-          method: "DELETE"
-        });
-
-        showMessage(result.message);
-        await loadUsers();
-
-      } catch (error) {
-        showMessage(error.message);
-      }
-    }
-
-    loadUsers();
-  </script>
+loadUsers();
+</script>
 </body>
 </html>
