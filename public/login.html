@@ -1,0 +1,296 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e192b">
+<title>ورود به معین‌بن</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, sans-serif;
+  background:
+    radial-gradient(circle at top, #263d60, transparent 55%),
+    #0e192b;
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 20px;
+  border-bottom: 1px solid #dcb65360;
+  background: #192944;
+}
+
+.header a {
+  color: #e8c16c;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.login-card {
+  background: linear-gradient(145deg, #203655, #14233d);
+  border: 1px solid #dcb65360;
+  border-radius: 22px;
+  padding: 30px 24px;
+  box-shadow: 0 15px 40px #00000035;
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 19px;
+  background: #dcb653;
+  color: #17243a;
+  font-size: 38px;
+}
+
+h1 {
+  text-align: center;
+  color: #e8c16c;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #b9c5d7;
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 28px;
+}
+
+label {
+  display: block;
+  margin: 17px 0 9px;
+  color: #e8c16c;
+  font-size: 13px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #536783;
+  background: #101d31;
+  color: white;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #dcb653;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-left: 65px;
+}
+
+.show-password {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #e8c16c;
+  font-family: inherit;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #e8c16c, #c99c3c);
+  color: #17243a;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  filter: brightness(1.08);
+}
+
+.register-text {
+  text-align: center;
+  margin-top: 23px;
+  color: #b9c5d7;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.register-text a {
+  color: #e8c16c;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #aab8cc;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.notice {
+  display: none;
+  margin-top: 17px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #dcb65318;
+  border: 1px solid #dcb65360;
+  color: #f0d18a;
+  font-size: 12px;
+  line-height: 2;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  color: #8494ad;
+  padding: 20px;
+  font-size: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <a href="/">♫ معین‌بن</a>
+</header>
+
+<main class="container">
+
+  <section class="login-card">
+
+    <div class="logo">♫</div>
+
+    <h1>خوش آمدید!</h1>
+
+    <p class="subtitle">
+      برای ورود به حساب کاربری معین‌بن اطلاعات خود را وارد کنید.
+    </p>
+
+    <form id="loginForm">
+
+      <label for="username">
+        نام کاربری یا شماره موبایل
+      </label>
+
+      <input
+        id="username"
+        type="text"
+        placeholder="نام کاربری خود را وارد کنید"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">
+        رمز عبور
+      </label>
+
+      <div class="password-box">
+        <input
+          id="password"
+          type="password"
+          placeholder="رمز عبور"
+          autocomplete="current-password"
+          required
+        >
+
+        <button
+          type="button"
+          class="show-password"
+          onclick="togglePassword()"
+        >
+          نمایش
+        </button>
+      </div>
+
+      <button class="login-button" type="submit">
+        ورود به حساب
+      </button>
+
+      <div class="notice" id="notice">
+        اتصال ورود به سرور در مرحله برنامه‌نویسی تکمیل خواهد شد.
+      </div>
+
+    </form>
+
+    <div class="register-text">
+      هنوز حساب کاربری نداری؟
+      <a href="/register.html">ثبت‌نام کن</a>
+    </div>
+
+    <a href="/" class="back-link">
+      ← بازگشت به صفحه اصلی
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  تمام حقوق متعلق به معین‌بن است.
+</footer>
+
+<script>
+function togglePassword() {
+  const password = document.getElementById("password");
+  const button = document.querySelector(".show-password");
+
+  if (password.type === "password") {
+    password.type = "text";
+    button.textContent = "مخفی";
+  } else {
+    password.type = "password";
+    button.textContent = "نمایش";
+  }
+}
+
+document.getElementById("loginForm").addEventListener(
+  "submit",
+  function(event) {
+    event.preventDefault();
+    document.getElementById("notice").style.display = "block";
+  }
+);
+</script>
+
+</body>
+</html>
+```
