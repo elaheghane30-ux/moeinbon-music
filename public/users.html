@@ -7,6 +7,7 @@
   <title>مدیریت کاربران | معین‌بن</title>
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Tahoma, sans-serif;
@@ -14,7 +15,9 @@
       color: #fff;
       padding: 22px;
     }
+
     .container { max-width: 1050px; margin: auto; }
+
     header {
       display: flex;
       justify-content: space-between;
@@ -23,33 +26,40 @@
       gap: 12px;
       margin-bottom: 25px;
     }
+
     h1 { color: #e8c66a; font-size: 25px; }
     .subtitle { color: #aab8ca; font-size: 13px; }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 14px;
       margin-bottom: 22px;
     }
+
     .card {
       background: #10233b;
       border: 1px solid #263d58;
       border-radius: 15px;
       padding: 19px;
     }
+
     .card small { color: #aab8ca; }
+
     .number {
       display: block;
       color: #e8c66a;
       font-size: 25px;
       margin-top: 12px;
     }
+
     .toolbar {
       display: flex;
       gap: 10px;
       margin-bottom: 16px;
       flex-wrap: wrap;
     }
+
     input {
       background: #0c1c30;
       border: 1px solid #304762;
@@ -60,6 +70,7 @@
       min-width: 200px;
       flex: 1;
     }
+
     button {
       border: 0;
       border-radius: 9px;
@@ -67,26 +78,53 @@
       cursor: pointer;
       font-weight: bold;
     }
+
     .refresh { background: #e8c66a; color: #142033; }
     .charge { background: #1d805f; color: white; }
+    .deduct { background: #b87935; color: white; }
     .delete { background: #a83b48; color: white; }
+
     .table-wrap {
       overflow-x: auto;
       background: #10233b;
       border: 1px solid #263d58;
       border-radius: 15px;
     }
-    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
     th, td {
       padding: 15px 12px;
       text-align: center;
       border-bottom: 1px solid #263d58;
       font-size: 13px;
     }
+
     th { color: #e8c66a; background: #142a44; }
-    .actions { display: flex; gap: 7px; justify-content: center; }
-    .message { color: #e8c66a; margin: 15px 0; font-size: 13px; }
-    .empty { text-align: center; padding: 30px; color: #aab8ca; }
+
+    .actions {
+      display: flex;
+      gap: 7px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .message {
+      color: #e8c66a;
+      margin: 15px 0;
+      font-size: 13px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 30px;
+      color: #aab8ca;
+    }
+
     @media(max-width:600px) {
       body { padding: 13px; }
       h1 { font-size: 20px; }
@@ -94,14 +132,19 @@
     }
   </style>
 </head>
+
 <body>
   <main class="container">
+
     <header>
       <div>
         <h1>مدیریت کاربران 🎵</h1>
         <div class="subtitle">پنل مدیریت سایت معین‌بن</div>
       </div>
-      <button class="refresh" onclick="loadUsers()">به‌روزرسانی</button>
+
+      <button class="refresh" onclick="loadUsers()">
+        به‌روزرسانی
+      </button>
     </header>
 
     <section class="stats">
@@ -109,6 +152,7 @@
         <small>تعداد کاربران</small>
         <strong class="number" id="totalUsers">۰</strong>
       </div>
+
       <div class="card">
         <small>مجموع سکه کاربران</small>
         <strong class="number" id="totalCoins">۰</strong>
@@ -116,7 +160,11 @@
     </section>
 
     <div class="toolbar">
-      <input id="search" placeholder="جست‌وجوی نام کاربری..." oninput="renderUsers()">
+      <input
+        id="search"
+        placeholder="جست‌وجوی نام کاربری..."
+        oninput="renderUsers()"
+      >
     </div>
 
     <div id="message" class="message"></div>
@@ -132,11 +180,17 @@
             <th>عملیات</th>
           </tr>
         </thead>
+
         <tbody id="usersTable">
-          <tr><td colspan="5" class="empty">در حال دریافت اطلاعات...</td></tr>
+          <tr>
+            <td colspan="5" class="empty">
+              در حال دریافت اطلاعات...
+            </td>
+          </tr>
         </tbody>
       </table>
     </div>
+
   </main>
 
   <script>
@@ -184,8 +238,10 @@
 
         renderUsers();
         showMessage("اطلاعات کاربران به‌روز شد.");
+
       } catch (error) {
         showMessage(error.message);
+
         document.getElementById("usersTable").innerHTML =
           '<tr><td colspan="5" class="empty">دریافت اطلاعات ناموفق بود.</td></tr>';
       }
@@ -213,12 +269,25 @@
           <td>${escapeHtml(user.username)}</td>
           <td>${fa(user.credits)}</td>
           <td>${escapeHtml(user.created_at || "-")}</td>
+
           <td>
             <div class="actions">
+
               <button class="charge"
-                onclick="chargeUser(${Number(user.id)})">شارژ سکه</button>
+                onclick="chargeUser(${Number(user.id)})">
+                شارژ سکه
+              </button>
+
+              <button class="deduct"
+                onclick="deductUser(${Number(user.id)})">
+                کاهش سکه
+              </button>
+
               <button class="delete"
-                onclick="deleteUser(${Number(user.id)})">حذف حساب</button>
+                onclick="deleteUser(${Number(user.id)})">
+                حذف حساب
+              </button>
+
             </div>
           </td>
         </tr>
@@ -247,7 +316,11 @@
 
       const amount = Number(input);
 
-      if (!Number.isSafeInteger(amount) || amount <= 0 || amount > 1000000) {
+      if (
+        !Number.isSafeInteger(amount) ||
+        amount <= 0 ||
+        amount > 1000000
+      ) {
         showMessage("لطفاً یک عدد صحیح مثبت تا یک میلیون وارد کن.");
         return;
       }
@@ -260,6 +333,56 @@
 
         showMessage(result.message);
         await loadUsers();
+
+      } catch (error) {
+        showMessage(error.message);
+      }
+    }
+
+    async function deductUser(id) {
+      const user = users.find(item => Number(item.id) === id);
+      if (!user) return;
+
+      const input = prompt(
+        `مقدار کاهش سکه از ${user.username} را وارد کن:`
+      );
+
+      if (input === null) return;
+
+      const amount = Number(input);
+
+      if (
+        !Number.isSafeInteger(amount) ||
+        amount <= 0 ||
+        amount > 1000000
+      ) {
+        showMessage("لطفاً یک عدد صحیح مثبت تا یک میلیون وارد کن.");
+        return;
+      }
+
+      if (amount > Number(user.credits)) {
+        showMessage("موجودی کاربر برای این کاهش کافی نیست.");
+        return;
+      }
+
+      const confirmed = confirm(
+        `آیا ${fa(amount)} سکه از حساب ${user.username} کم شود؟`
+      );
+
+      if (!confirmed) return;
+
+      try {
+        const result = await api(
+          `/api/admin/users/${id}/deduct-credits`,
+          {
+            method: "POST",
+            body: JSON.stringify({ amount })
+          }
+        );
+
+        showMessage(result.message);
+        await loadUsers();
+
       } catch (error) {
         showMessage(error.message);
       }
@@ -282,6 +405,7 @@
 
         showMessage(result.message);
         await loadUsers();
+
       } catch (error) {
         showMessage(error.message);
       }
@@ -291,5 +415,3 @@
   </script>
 </body>
 </html>
-
-
