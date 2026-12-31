@@ -35,9 +35,7 @@ form{display:flex;gap:10px;flex-wrap:wrap}
     <button id="logout">خروج از مدیریت</button>
   </div>
 </header>
-
 <p id="message">در حال بررسی دسترسی مدیر...</p>
-
 <main id="dashboard" hidden>
   <section class="panel">
     <h2>🪙 درخواست‌های افزایش سکه</h2>
@@ -45,7 +43,6 @@ form{display:flex;gap:10px;flex-wrap:wrap}
     <p id="topupMessage" class="status"></p>
     <div id="topupList">در حال دریافت درخواست‌ها...</div>
   </section>
-
   <section class="panel">
     <h2>📂 مدیریت دسته‌بندی‌ها</h2>
     <form id="categoryForm">
@@ -55,7 +52,6 @@ form{display:flex;gap:10px;flex-wrap:wrap}
     <p id="categoryMessage" class="muted"></p>
     <div id="categoryList">در حال دریافت دسته‌ها...</div>
   </section>
-
   <section class="panel">
     <h2>بخش‌های مدیریت</h2>
     <div class="grid">
@@ -67,7 +63,6 @@ form{display:flex;gap:10px;flex-wrap:wrap}
     </div>
   </section>
 </main>
-
 <script>
 const message = document.getElementById("message");
 const categoryMessage = document.getElementById("categoryMessage");
@@ -87,7 +82,6 @@ async function checkAdmin(){
     message.textContent = "ارتباط با سرور برقرار نشد.";
   }
 }
-
 async function loadCategories(){
   categoryList.textContent = "در حال دریافت دسته‌ها...";
   try{
@@ -105,7 +99,6 @@ async function loadCategories(){
     });
   }catch{categoryList.textContent="خطا در ارتباط با سرور.";}
 }
-
 document.getElementById("categoryForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const input=document.getElementById("categoryName");
@@ -117,7 +110,6 @@ document.getElementById("categoryForm").addEventListener("submit",async event=>{
     if(response.ok&&data.success){input.value="";await loadCategories();}
   }catch{categoryMessage.textContent="خطا در ارتباط با سرور.";}
 });
-
 async function deleteCategory(id){
   if(!confirm("این دسته‌بندی حذف شود؟"))return;
   categoryMessage.textContent="در حال حذف...";
@@ -127,7 +119,6 @@ async function deleteCategory(id){
     if(response.ok&&data.success)await loadCategories();
   }catch{categoryMessage.textContent="خطا در ارتباط با سرور.";}
 }
-
 async function loadTopups(){
   topupList.textContent="در حال دریافت درخواست‌ها...";
   try{
@@ -146,13 +137,12 @@ async function loadTopups(){
       details.textContent="شناسه کاربر: "+request.user_id+" | درخواست: "+(request.created_at||"نامشخص");
       info.append(user,details);
       const button=document.createElement("button");button.className="success";button.textContent="شارژ سکه";
-      button.addEventListener("click",()=>chargeTopup(request.id,request.user_id));
+      button.addEventListener("click",()=>chargeTopup(request.id));
       item.append(info,button);topupList.appendChild(item);
     });
   }catch{topupList.textContent="خطا در دریافت درخواست‌ها.";}
 }
-
-async function chargeTopup(requestId,userId){
+async function chargeTopup(requestId){
   const raw=prompt("چند سکه به حساب این کاربر اضافه شود؟","10");
   if(raw===null)return;
   const amount=Number(raw);
@@ -169,17 +159,14 @@ async function chargeTopup(requestId,userId){
     if(response.ok&&data.success)await loadTopups();
   }catch{topupMessage.textContent="خطا در ارتباط با سرور.";}
 }
-
 document.getElementById("logout").addEventListener("click",async()=>{
   try{await fetch("/api/admin/logout",{method:"POST",credentials:"same-origin"});}finally{location.replace("/admin.html");}
 });
-
 checkAdmin();
 </script>
 </body>
-</html>
-'''
+</html>'''
 
 path = Path("/mnt/data/dashboard.html")
 path.write_text(html, encoding="utf-8")
-print(f"فایل آماده شد: {path.name} | {len(html.splitlines())} خط")
+print(f"فایل dashboard.html آماده شد؛ {len(html.splitlines())} خط.")
