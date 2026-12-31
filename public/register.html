@@ -1,197 +1,179 @@
-```html
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ثبت‌نام | معین‌بن</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Tahoma, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #071426, #142b48);
-      color: white;
-    }
-
-    .register-box {
-      width: 100%;
-      max-width: 430px;
-      padding: 30px 25px;
-      border: 1px solid #c9a34a;
-      border-radius: 20px;
-      background: #10233b;
-      box-shadow: 0 15px 40px #0006;
-    }
-
-    h1 {
-      text-align: center;
-      color: #e2bd69;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: #b9c5d5;
-      font-size: 13px;
-      margin-bottom: 25px;
-    }
-
-    label {
-      display: block;
-      margin: 15px 0 8px;
-      color: #e2bd69;
-      font-size: 14px;
-    }
-
-    input {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #52657c;
-      border-radius: 10px;
-      background: #09182a;
-      color: white;
-      outline: none;
-      font-size: 14px;
-    }
-
-    input:focus {
-      border-color: #e2bd69;
-    }
-
-    button {
-      width: 100%;
-      margin-top: 24px;
-      padding: 14px;
-      border: none;
-      border-radius: 10px;
-      background: #d6ad58;
-      color: #101b2b;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .message {
-      display: none;
-      margin-top: 15px;
-      padding: 12px;
-      border-radius: 9px;
-      background: #293c50;
-      color: #f1d58e;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .links {
-      text-align: center;
-      margin-top: 22px;
-      font-size: 13px;
-      line-height: 2.2;
-    }
-
-    a {
-      color: #e2bd69;
-      text-decoration: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ثبت‌نام در معین‌بن</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+ font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(145deg,#07152f,#102b50);
+ color:white
+}
+.card{
+ width:100%;max-width:440px;padding:30px 25px;
+ border:1px solid #c6a34b;border-radius:20px;
+ background:#0b1d38;box-shadow:0 15px 45px #0006
+}
+.logo{text-align:center;color:#e2bd62;font-size:30px;font-weight:bold}
+.subtitle{text-align:center;color:#bdc9d9;margin:12px 0 25px}
+label{display:block;margin:16px 0 8px;font-size:14px}
+input{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid #52647c;background:#102744;
+ color:white;font-size:15px;outline:none
+}
+input:focus{border-color:#e2bd62}
+.password{display:flex;gap:8px}
+.password button{
+ border:1px solid #c6a34b;background:#172f4d;
+ color:#e2bd62;border-radius:10px;padding:0 12px
+}
+.submit{
+ width:100%;margin-top:24px;padding:15px;
+ border:0;border-radius:10px;background:#d5b45c;
+ color:#10203b;font-weight:bold;font-size:16px;cursor:pointer
+}
+.submit:disabled{opacity:.6;cursor:wait}
+.links{text-align:center;margin-top:22px;color:#c5cfdd;font-size:14px}
+a{color:#e2bd62;text-decoration:none}
+.message{
+ display:none;margin-top:16px;padding:12px;
+ border-radius:9px;font-size:13px;line-height:1.8
+}
+.error{display:block;background:#51252b;color:#ffd5d5}
+.success{display:block;background:#174532;color:#d5ffe6}
+.note{font-size:12px;color:#aebbd0;line-height:1.8;margin-top:12px}
+</style>
 </head>
-
 <body>
+<main class="card">
+ <div class="logo">معین‌بن</div>
+ <div class="subtitle">به خانواده موسیقی معین‌بن بپیوندید 🎵</div>
 
-  <main class="register-box">
-    <h1>معین‌بن</h1>
-    <div class="subtitle">ساخت حساب کاربری جدید</div>
+ <form id="registerForm">
+  <label for="fullName">نام و نام خانوادگی</label>
+  <input id="fullName" name="full_name"
+   autocomplete="name" maxlength="100"
+   placeholder="نام کامل شما" required>
 
-    <form id="registerForm">
+  <label for="username">نام کاربری</label>
+  <input id="username" name="username"
+   autocomplete="username" minlength="3" maxlength="30"
+   placeholder="یک نام کاربری انتخاب کنید" required>
 
-      <label for="fullname">نام و نام خانوادگی</label>
-      <input
-        id="fullname"
-        type="text"
-        placeholder="نام خود را وارد کنید"
-        required
-      >
+  <label for="mobile">شماره موبایل</label>
+  <input id="mobile" name="mobile" type="tel"
+   autocomplete="tel" inputmode="tel"
+   maxlength="15" placeholder="شماره موبایل" required>
 
-      <label for="username">نام کاربری</label>
-      <input
-        id="username"
-        type="text"
-        placeholder="یک نام کاربری انتخاب کنید"
-        required
-      >
+  <label for="password">رمز عبور</label>
+  <div class="password">
+   <input id="password" name="password" type="password"
+    autocomplete="new-password" minlength="8"
+    placeholder="حداقل ۸ نویسه" required>
+   <button type="button" class="toggle">نمایش</button>
+  </div>
 
-      <label for="phone">شماره موبایل</label>
-      <input
-        id="phone"
-        type="tel"
-        placeholder="شماره موبایل"
-        required
-      >
+  <label for="confirmPassword">تکرار رمز عبور</label>
+  <div class="password">
+   <input id="confirmPassword" type="password"
+    autocomplete="new-password"
+    placeholder="رمز عبور را دوباره وارد کنید" required>
+   <button type="button" class="toggle">نمایش</button>
+  </div>
 
-      <label for="password">رمز عبور</label>
-      <input
-        id="password"
-        type="password"
-        placeholder="رمز عبور دلخواه"
-        required
-        minlength="8"
-      >
+  <div class="note">
+   با ثبت‌نام، اطلاعات حساب شما در سامانه معین‌بن ثبت می‌شود.
+  </div>
 
-      <label for="confirmPassword">تکرار رمز عبور</label>
-      <input
-        id="confirmPassword"
-        type="password"
-        placeholder="رمز عبور را دوباره وارد کنید"
-        required
-        minlength="8"
-      >
+  <button class="submit" id="submitButton" type="submit">
+   ساخت حساب کاربری
+  </button>
 
-      <button type="submit">ساخت حساب کاربری</button>
+  <div id="message" class="message" role="status"></div>
+ </form>
 
-      <div class="message" id="message" role="status"></div>
-    </form>
+ <div class="links">
+  قبلاً ثبت‌نام کرده‌اید؟
+  <a href="/login.html">وارد شوید</a>
+  <br><br>
+  <a href="/">بازگشت به صفحه اصلی</a>
+ </div>
+</main>
 
-    <div class="links">
-      قبلاً حساب ساخته‌ای؟
-      <a href="/login.html">ورود به حساب</a>
-      <br>
-      <a href="/">بازگشت به صفحه اصلی</a>
-    </div>
-  </main>
+<script>
+const form=document.getElementById("registerForm");
+const password=document.getElementById("password");
+const confirmPassword=document.getElementById("confirmPassword");
+const message=document.getElementById("message");
+const submitButton=document.getElementById("submitButton");
 
-  <script>
-    const form = document.getElementById("registerForm");
-    const message = document.getElementById("message");
+document.querySelectorAll(".toggle").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const input=button.parentElement.querySelector("input");
+  const showing=input.type==="text";
+  input.type=showing?"password":"text";
+  button.textContent=showing?"نمایش":"مخفی";
+ });
+});
 
-    form.addEventListener("submit", function(event) {
-      event.preventDefault();
+function showMessage(text,type){
+ message.textContent=text;
+ message.className="message "+type;
+}
 
-      const password = document.getElementById("password").value;
-      const confirmPassword =
-        document.getElementById("confirmPassword").value;
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ message.className="message";
 
-      message.style.display = "block";
+ if(password.value.length<8){
+  showMessage("رمز عبور باید حداقل ۸ نویسه باشد.","error");
+  return;
+ }
 
-      if (password !== confirmPassword) {
-        message.textContent = "رمز عبور و تکرار آن یکسان نیستند.";
-        return;
-      }
+ if(password.value!==confirmPassword.value){
+  showMessage("تکرار رمز عبور با رمز اصلی یکسان نیست.","error");
+  return;
+ }
 
-      message.textContent =
-        "ظاهر صفحه ثبت‌نام آماده است؛ ثبت‌نام واقعی پس از اتصال به سرور فعال می‌شود.";
-    });
-  </script>
+ submitButton.disabled=true;
+ submitButton.textContent="در حال ساخت حساب...";
 
+ try{
+  const response=await fetch("/api/auth/register",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   credentials:"same-origin",
+   body:JSON.stringify({
+    full_name:document.getElementById("fullName").value.trim(),
+    username:document.getElementById("username").value.trim(),
+    mobile:document.getElementById("mobile").value.trim(),
+    password:password.value
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.message||"ثبت‌نام انجام نشد.");
+  }
+
+  showMessage("حساب شما با موفقیت ساخته شد؛ در حال انتقال...","success");
+  form.reset();
+  setTimeout(()=>window.location.href="/login.html",1200);
+
+ }catch(error){
+  showMessage(error.message||"ارتباط با سرور برقرار نشد.","error");
+ }finally{
+  submitButton.disabled=false;
+  submitButton.textContent="ساخت حساب کاربری";
+ }
+});
+</script>
 </body>
 </html>
-```
