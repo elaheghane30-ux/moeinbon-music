@@ -2,257 +2,380 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0e192b">
-  <title>معین‌بن | آرشیو موسیقی</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e192b">
+<title>معین‌بن | آرشیو موسیقی</title>
 
-  <style>
-    * { box-sizing: border-box; }
+<style>
+*{box-sizing:border-box}
 
-    body {
-      margin: 0;
-      font-family: Tahoma, sans-serif;
-      background: #0e192b;
-      color: #fff;
-    }
+body{
+  margin:0;
+  font-family:Tahoma,sans-serif;
+  background:#0e192b;
+  color:#fff;
+}
 
-    header {
-      text-align: center;
-      padding: 32px 15px;
-      background: linear-gradient(135deg, #192944, #101d33);
-      border-bottom: 2px solid #dcb653;
-    }
+.main-header{
+  background:#192944;
+  border-bottom:2px solid #dcb653;
+  padding:17px;
+}
 
-    header h1 {
-      color: #e8c16c;
-      margin: 0 0 10px;
-      font-size: 30px;
-    }
+.header-inner{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
 
-    header p {
-      margin: 0;
-      color: #ddd;
-    }
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+}
 
-    .container {
-      max-width: 1000px;
-      margin: 35px auto;
-      padding: 0 18px;
-    }
+.brand-icon{
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:#dcb653;
+  color:#17243a;
+  font-size:27px;
+}
 
-    .welcome, .archive {
-      background: #1d2e49;
-      border: 1px solid rgba(220,182,83,.13);
-      border-radius: 18px;
-      padding: 25px;
-      margin-bottom: 24px;
-    }
+.brand-name{
+  color:#e8c16c;
+  font-size:23px;
+  font-weight:bold;
+}
 
-    .welcome {
-      text-align: center;
-      background: linear-gradient(135deg, #203655, #172740);
-    }
+.header-description{
+  color:#b9c5d7;
+  font-size:13px;
+}
 
-    .welcome h2, .archive h2 {
-      color: #e8c16c;
-    }
+.header-actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
 
-    button {
-      cursor: pointer;
-      font-family: inherit;
-    }
+.header-button{
+  display:inline-block;
+  padding:11px 16px;
+  border:1px solid #dcb653;
+  border-radius:10px;
+  color:#e8c16c;
+  text-decoration:none;
+  font-size:13px;
+}
 
-    .main-button {
-      background: linear-gradient(135deg, #e8c16c, #c99c3c);
-      color: #17243a;
-      border: 0;
-      border-radius: 10px;
-      padding: 13px 27px;
-      font-weight: bold;
-      transition: .2s;
-    }
+.header-button.primary{
+  background:#dcb653;
+  color:#17243a;
+  font-weight:bold;
+}
 
-    .main-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 18px #dcb65340;
-    }
+.container{
+  max-width:1000px;
+  margin:30px auto;
+  padding:0 18px;
+}
 
-    .search {
-      width: 100%;
-      padding: 15px;
-      margin: 18px 0;
-      border-radius: 11px;
-      border: 1px solid #536783;
-      background: #101d31;
-      color: white;
-      font-size: 15px;
-      outline: none;
-      font-family: inherit;
-    }
+/* User area */
+.user-panel{
+  background:linear-gradient(135deg,#203655,#172740);
+  border:1px solid #dcb65350;
+  border-radius:17px;
+  padding:19px;
+  margin-bottom:22px;
+}
 
-    .search:focus {
-      border-color: #dcb653;
-      box-shadow: 0 0 0 3px #dcb65320;
-    }
+.user-panel-title{
+  color:#e8c16c;
+  margin:0 0 14px;
+  font-size:17px;
+}
 
-    .categories {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin: 15px 0 25px;
-    }
+.user-panel-content{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
 
-    .category {
-      padding: 10px 17px;
-      border-radius: 20px;
-      border: 1px solid #dcb653;
-      background: transparent;
-      color: #e8c16c;
-      transition: .2s;
-    }
+.user-status{
+  color:#c4cede;
+  font-size:13px;
+  line-height:2;
+}
 
-    .category:hover {
-      background: #dcb65320;
-    }
+.coin-box{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  background:#0e192b;
+  border:1px solid #dcb65370;
+  border-radius:12px;
+  padding:12px 16px;
+  color:#e8c16c;
+  font-size:14px;
+  font-weight:bold;
+}
 
-    .category.active {
-      background: #dcb653;
-      color: #17243a;
-      font-weight: bold;
-    }
+.coin-icon{
+  font-size:23px;
+}
 
-    /* Song cards */
-    #songList {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 15px;
-    }
+.topup-link{
+  display:inline-block;
+  background:#dcb653;
+  color:#17243a;
+  padding:11px 17px;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+}
 
-    .song-card {
-      position: relative;
-      overflow: hidden;
-      padding: 19px;
-      border-radius: 17px;
-      background: linear-gradient(145deg, #233858, #14233d);
-      border: 1px solid #dcb65345;
-      transition: .25s;
-    }
+/* Welcome */
+.welcome,.archive{
+  background:#1d2e49;
+  border-radius:18px;
+  padding:25px;
+  margin-bottom:23px;
+  border:1px solid #dcb65320;
+}
 
-    .song-card:hover {
-      transform: translateY(-4px);
-      border-color: #e8c16c;
-      box-shadow: 0 9px 25px #00000035;
-    }
+.welcome{
+  text-align:center;
+  background:linear-gradient(135deg,#203655,#172740);
+}
 
-    .song-card-top {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
+.welcome h2,.archive h2{
+  color:#e8c16c;
+}
 
-    .song-icon {
-      width: 53px;
-      height: 53px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 14px;
-      background: #dcb65320;
-      border: 1px solid #dcb65350;
-      font-size: 27px;
-    }
+.main-button{
+  background:#dcb653;
+  color:#17243a;
+  border:0;
+  border-radius:10px;
+  padding:13px 25px;
+  font-weight:bold;
+  font-family:inherit;
+  cursor:pointer;
+}
 
-    .song-info {
-      min-width: 0;
-    }
+/* Search */
+.search{
+  width:100%;
+  padding:15px;
+  margin:18px 0;
+  border-radius:11px;
+  border:1px solid #536783;
+  background:#101d31;
+  color:white;
+  font-size:15px;
+  outline:none;
+  font-family:inherit;
+}
 
-    .song-info h3 {
-      color: #f0d18a;
-      font-size: 16px;
-      margin: 0 0 8px;
-      overflow-wrap: anywhere;
-    }
+.search:focus{
+  border-color:#dcb653;
+}
 
-    .song-info p {
-      color: #b9c5d7;
-      font-size: 13px;
-      margin: 0;
-      overflow-wrap: anywhere;
-    }
+/* Categories */
+.categories{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:15px 0 25px;
+}
 
-    .song-category {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 6px 12px;
-      border-radius: 20px;
-      color: #e8c16c;
-      background: #dcb65318;
-      border: 1px solid #dcb65345;
-      font-size: 11px;
-    }
+.category{
+  padding:10px 17px;
+  border-radius:20px;
+  border:1px solid #dcb653;
+  background:transparent;
+  color:#e8c16c;
+  font-family:inherit;
+  cursor:pointer;
+}
 
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 45px 15px;
-      border: 1px dashed #687b99;
-      border-radius: 15px;
-      color: #c4cede;
-      line-height: 2;
-    }
+.category.active{
+  background:#dcb653;
+  color:#17243a;
+  font-weight:bold;
+}
 
-    .empty .music-icon {
-      font-size: 45px;
-    }
+/* Song cards */
+#songList{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+}
 
-    footer {
-      text-align: center;
-      color: #9eacc1;
-      padding: 30px 10px;
-      font-size: 13px;
-    }
+.song-card{
+  padding:19px;
+  border-radius:17px;
+  background:linear-gradient(145deg,#233858,#14233d);
+  border:1px solid #dcb65345;
+  transition:.25s;
+}
 
-    @media (max-width: 600px) {
-      .container {
-        margin: 20px auto;
-        padding: 0 12px;
-      }
+.song-card:hover{
+  transform:translateY(-4px);
+  border-color:#e8c16c;
+}
 
-      .welcome, .archive {
-        padding: 19px;
-      }
+.song-card-top{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
 
-      header h1 {
-        font-size: 26px;
-      }
+.song-icon{
+  width:53px;
+  height:53px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:#dcb65320;
+  border:1px solid #dcb65350;
+  font-size:27px;
+}
 
-      #songList {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+.song-info{min-width:0}
+
+.song-info h3{
+  color:#f0d18a;
+  font-size:16px;
+  margin:0 0 8px;
+  overflow-wrap:anywhere;
+}
+
+.song-info p{
+  color:#b9c5d7;
+  font-size:13px;
+  margin:0;
+}
+
+.song-category{
+  display:inline-block;
+  margin-top:16px;
+  padding:6px 12px;
+  border-radius:20px;
+  color:#e8c16c;
+  background:#dcb65318;
+  border:1px solid #dcb65345;
+  font-size:11px;
+}
+
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  padding:45px 15px;
+  border:1px dashed #687b99;
+  border-radius:15px;
+  color:#c4cede;
+  line-height:2;
+}
+
+.music-icon{font-size:45px}
+
+footer{
+  text-align:center;
+  color:#9eacc1;
+  padding:30px 10px;
+  font-size:13px;
+}
+
+@media(max-width:600px){
+  .container{padding:0 12px}
+  .welcome,.archive{padding:19px}
+  .header-inner{justify-content:center;text-align:center}
+  .header-description{width:100%}
+  .header-actions{justify-content:center;width:100%}
+  .user-panel-content{align-items:stretch}
+  .coin-box,.topup-link{justify-content:center;text-align:center}
+  #songList{grid-template-columns:1fr}
+}
+</style>
 </head>
 
 <body>
 
-<header>
-  <h1>🎵 معین‌بن</h1>
-  <p>آرشیو موسیقی و آهنگ‌های منتخب</p>
+<header class="main-header">
+  <div class="header-inner">
+
+    <a href="/" class="brand">
+      <span class="brand-icon">♫</span>
+      <span class="brand-name">معین‌بن</span>
+    </a>
+
+    <div class="header-description">
+      آرشیو موسیقی و آهنگ‌های منتخب
+    </div>
+
+    <div class="header-actions">
+      <a href="/login.html" class="header-button">
+        ورود
+      </a>
+      <a href="/register.html" class="header-button primary">
+        ثبت‌نام
+      </a>
+    </div>
+
+  </div>
 </header>
 
 <main class="container">
 
+  <section class="user-panel">
+
+    <h2 class="user-panel-title">👤 حساب کاربری من</h2>
+
+    <div class="user-panel-content">
+
+      <div class="user-status">
+        برای مشاهده موجودی و امکانات حساب کاربری وارد شوید.
+      </div>
+
+      <div class="coin-box">
+        <span class="coin-icon">🪙</span>
+        موجودی سکه: پس از ورود
+      </div>
+
+      <a href="/login.html" class="topup-link">
+        افزایش سکه
+      </a>
+
+    </div>
+
+  </section>
+
   <section class="welcome">
     <h2>به معین‌بن خوش آمدید</h2>
     <p>موسیقی مورد علاقه‌ات را در یک مکان پیدا کن.</p>
+
     <button class="main-button" onclick="goToArchive()">
       مشاهده آهنگ‌ها
     </button>
   </section>
 
   <section class="archive" id="archive">
+
     <h2>🎧 آرشیو آهنگ‌ها</h2>
 
     <input
@@ -263,16 +386,28 @@
       oninput="showSongs()"
     >
 
-    <div class="categories" id="categories">
-      <button class="category active" onclick="selectCategory('همه', this)">همه</button>
-      <button class="category" onclick="selectCategory('شاد', this)">شاد</button>
-      <button class="category" onclick="selectCategory('پاپ', this)">پاپ</button>
-      <button class="category" onclick="selectCategory('سنتی', this)">سنتی</button>
-      <button class="category" onclick="selectCategory('آرام', this)">آرام</button>
-      <button class="category" onclick="selectCategory('مناسبتی', this)">مناسبتی</button>
+    <div class="categories">
+      <button class="category active"
+        onclick="selectCategory('همه',this)">همه</button>
+
+      <button class="category"
+        onclick="selectCategory('شاد',this)">شاد</button>
+
+      <button class="category"
+        onclick="selectCategory('پاپ',this)">پاپ</button>
+
+      <button class="category"
+        onclick="selectCategory('سنتی',this)">سنتی</button>
+
+      <button class="category"
+        onclick="selectCategory('آرام',this)">آرام</button>
+
+      <button class="category"
+        onclick="selectCategory('مناسبتی',this)">مناسبتی</button>
     </div>
 
     <div id="songList"></div>
+
   </section>
 
 </main>
@@ -282,127 +417,128 @@
 </footer>
 
 <script>
-  let songs = [];
-  let currentCategory = "همه";
+let songs=[];
+let currentCategory="همه";
 
-  function goToArchive() {
-    document.getElementById("archive").scrollIntoView({
-      behavior: "smooth"
-    });
-  }
+function goToArchive(){
+  document.getElementById("archive").scrollIntoView({
+    behavior:"smooth"
+  });
+}
 
-  function selectCategory(category, button) {
-    currentCategory = category;
+function selectCategory(category,button){
+  currentCategory=category;
 
-    document.querySelectorAll(".category").forEach(item => {
-      item.classList.remove("active");
-    });
+  document.querySelectorAll(".category").forEach(item=>{
+    item.classList.remove("active");
+  });
 
-    button.classList.add("active");
-    showSongs();
-  }
+  button.classList.add("active");
+  showSongs();
+}
 
-  function showSongs() {
-    const search = document.getElementById("search").value.trim().toLowerCase();
-    const list = document.getElementById("songList");
+function showSongs(){
+  const search=document.getElementById("search")
+    .value.trim().toLowerCase();
 
-    const filtered = songs.filter(song => {
-      const title = String(song.title || "").toLowerCase();
-      const artist = String(song.artist || "").toLowerCase();
+  const list=document.getElementById("songList");
 
-      const matchesSearch =
-        title.includes(search) || artist.includes(search);
+  const filtered=songs.filter(song=>{
+    const title=String(song.title||"").toLowerCase();
+    const artist=String(song.artist||"").toLowerCase();
 
-      const matchesCategory =
-        currentCategory === "همه" ||
-        song.category === currentCategory;
+    const matchesSearch=
+      title.includes(search)||artist.includes(search);
 
-      return matchesSearch && matchesCategory;
-    });
+    const matchesCategory=
+      currentCategory==="همه"||
+      song.category===currentCategory;
 
-    if (filtered.length === 0) {
-      list.innerHTML = `
-        <div class="empty">
-          <div class="music-icon">🎵</div>
-          <h3>هنوز آهنگی ثبت نشده!</h3>
-          <p>به‌زودی آهنگ‌های جدید به معین‌بن اضافه می‌شوند.</p>
-        </div>
-      `;
-      return;
-    }
+    return matchesSearch&&matchesCategory;
+  });
 
-    list.innerHTML = "";
-
-    filtered.forEach(song => {
-      const card = document.createElement("div");
-      card.className = "song-card";
-
-      const top = document.createElement("div");
-      top.className = "song-card-top";
-
-      const icon = document.createElement("div");
-      icon.className = "song-icon";
-      icon.textContent = "🎵";
-
-      const info = document.createElement("div");
-      info.className = "song-info";
-
-      const title = document.createElement("h3");
-      title.textContent = song.title || "بدون نام";
-
-      const artist = document.createElement("p");
-      artist.textContent = song.artist || "خواننده نامشخص";
-
-      const category = document.createElement("span");
-      category.className = "song-category";
-      category.textContent = song.category || "بدون دسته‌بندی";
-
-      info.append(title, artist);
-      top.append(icon, info);
-      card.append(top, category);
-      list.appendChild(card);
-    });
-  }
-
-  async function loadSongs() {
-    const list = document.getElementById("songList");
-
-    list.innerHTML = `
+  if(filtered.length===0){
+    list.innerHTML=`
       <div class="empty">
-        <div class="music-icon">🎧</div>
-        <p>در حال دریافت آهنگ‌ها...</p>
+        <div class="music-icon">🎵</div>
+        <h3>هنوز آهنگی ثبت نشده!</h3>
+        <p>به‌زودی آهنگ‌های جدید به معین‌بن اضافه می‌شوند.</p>
       </div>
     `;
-
-    try {
-      const response = await fetch("/api/songs");
-
-      if (!response.ok) {
-        throw new Error("خطا در دریافت آهنگ‌ها");
-      }
-
-      const data = await response.json();
-
-      if (!data.success) {
-        throw new Error("دریافت اطلاعات ناموفق بود");
-      }
-
-      songs = Array.isArray(data.songs) ? data.songs : [];
-
-      showSongs();
-
-    } catch (error) {
-      list.innerHTML = `
-        <div class="empty">
-          <div class="music-icon">⚠️</div>
-          <h3>دریافت آهنگ‌ها ناموفق بود</h3>
-          <p>لطفاً کمی بعد دوباره تلاش کنید.</p>
-        </div>
-      `;
-    }
+    return;
   }
 
-  loadSongs();
+  list.innerHTML="";
+
+  filtered.forEach(song=>{
+    const card=document.createElement("div");
+    card.className="song-card";
+
+    const top=document.createElement("div");
+    top.className="song-card-top";
+
+    const icon=document.createElement("div");
+    icon.className="song-icon";
+    icon.textContent="🎵";
+
+    const info=document.createElement("div");
+    info.className="song-info";
+
+    const title=document.createElement("h3");
+    title.textContent=song.title||"بدون نام";
+
+    const artist=document.createElement("p");
+    artist.textContent=song.artist||"خواننده نامشخص";
+
+    const category=document.createElement("span");
+    category.className="song-category";
+    category.textContent=song.category||"بدون دسته‌بندی";
+
+    info.append(title,artist);
+    top.append(icon,info);
+    card.append(top,category);
+    list.appendChild(card);
+  });
+}
+
+async function loadSongs(){
+  const list=document.getElementById("songList");
+
+  list.innerHTML=`
+    <div class="empty">
+      <div class="music-icon">🎧</div>
+      <p>در حال دریافت آهنگ‌ها...</p>
+    </div>
+  `;
+
+  try{
+    const response=await fetch("/api/songs");
+
+    if(!response.ok){
+      throw new Error("Request failed");
+    }
+
+    const data=await response.json();
+
+    if(!data.success){
+      throw new Error("Data unavailable");
+    }
+
+    songs=Array.isArray(data.songs)?data.songs:[];
+    showSongs();
+
+  }catch(error){
+    list.innerHTML=`
+      <div class="empty">
+        <div class="music-icon">⚠️</div>
+        <h3>دریافت آهنگ‌ها ناموفق بود</h3>
+        <p>لطفاً کمی بعد دوباره تلاش کنید.</p>
+      </div>
+    `;
+  }
+}
+
+loadSongs();
 </script>
 
 </body>
