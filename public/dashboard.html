@@ -1,5 +1,6 @@
+from pathlib import Path
 
-<!DOCTYPE html>
+html = r'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -7,105 +8,62 @@
 <title>مدیریت معین‌بن</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;padding:20px;
-  background:#0e192b;color:white;
-  font-family:Tahoma,sans-serif
-}
-header,.panel{
-  max-width:900px;margin:20px auto;
-  padding:22px;background:#1d2e49;
-  border:1px solid #dcb653;border-radius:15px
-}
-header{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;flex-wrap:wrap
-}
+body{margin:0;padding:16px;background:#0e192b;color:#fff;font-family:Tahoma,sans-serif}
+header,.panel{max-width:950px;margin:18px auto;padding:20px;background:#1d2e49;border:1px solid #dcb653;border-radius:15px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h1,h2{color:#e8c16c}
-button{
-  padding:11px 18px;border:0;border-radius:8px;
-  background:#dcb653;color:#17243a;
-  font-weight:bold;cursor:pointer
-}
-input{
-  padding:12px;border-radius:8px;border:1px solid #dcb653;
-  background:#0e192b;color:white;min-width:0;flex:1
-}
+button,.link{display:inline-block;padding:10px 15px;border:0;border-radius:8px;background:#dcb653;color:#17243a;font-weight:bold;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.5;cursor:not-allowed}
+input{padding:12px;border-radius:8px;border:1px solid #dcb653;background:#0e192b;color:white;min-width:0;flex:1}
 form{display:flex;gap:10px;flex-wrap:wrap}
-.item{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;
-  padding:12px;margin-top:10px;
-  background:#0e192b;border-radius:8px
-}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;margin-top:10px;background:#0e192b;border-radius:8px;flex-wrap:wrap}
 .delete{background:#a94444;color:white}
-#message{max-width:900px;margin:20px auto;color:#e8c16c}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:15px
-}
-.card{
-  padding:20px;background:#0e192b;
-  border:1px solid #52627a;border-radius:12px
-}
-.muted{color:#b8c1d0;font-size:13px}
+.success{background:#32865b;color:white}
+#message{max-width:950px;margin:18px auto;color:#e8c16c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card{padding:18px;background:#0e192b;border:1px solid #52627a;border-radius:12px}
+.muted{color:#b8c1d0;font-size:13px;line-height:1.8}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.status{color:#e8c16c;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>
-  <div>
-    <h1>👑 معین‌بن</h1>
-    <p>داشبورد مدیریت</p>
+  <div><h1>👑 معین‌بن</h1><p>داشبورد مدیریت</p></div>
+  <div class="actions">
+    <a class="link" href="/users.html">👥 مدیریت کاربران</a>
+    <button id="logout">خروج از مدیریت</button>
   </div>
-  <button id="logout">خروج از مدیریت</button>
 </header>
 
 <p id="message">در حال بررسی دسترسی مدیر...</p>
 
 <main id="dashboard" hidden>
+  <section class="panel">
+    <h2>🪙 درخواست‌های افزایش سکه</h2>
+    <p class="muted">درخواست‌های ثبت‌شده کاربران اینجا نمایش داده می‌شوند. با انتخاب «شارژ»، تعداد سکه را وارد کن تا به کیف پول کاربر اضافه شود.</p>
+    <p id="topupMessage" class="status"></p>
+    <div id="topupList">در حال دریافت درخواست‌ها...</div>
+  </section>
 
   <section class="panel">
     <h2>📂 مدیریت دسته‌بندی‌ها</h2>
-
     <form id="categoryForm">
-      <input id="categoryName" maxlength="40"
-        placeholder="نام دسته‌بندی جدید..." required>
+      <input id="categoryName" maxlength="40" placeholder="نام دسته‌بندی جدید..." required>
       <button type="submit">افزودن دسته</button>
     </form>
-
     <p id="categoryMessage" class="muted"></p>
     <div id="categoryList">در حال دریافت دسته‌ها...</div>
   </section>
 
   <section class="panel">
-    <h2>بخش‌های دیگر مدیریت</h2>
+    <h2>بخش‌های مدیریت</h2>
     <div class="grid">
-      <div class="card">
-        <h2>🎵 آهنگ‌ها</h2>
-        <p>مدیریت آرشیو آهنگ‌ها</p>
-        <p class="muted">به‌زودی</p>
-      </div>
-      <div class="card">
-        <h2>👥 کاربران</h2>
-        <p>مشاهده حساب کاربران</p>
-        <p class="muted">به‌زودی</p>
-      </div>
-      <div class="card">
-        <h2>🪙 کیف پول</h2>
-        <p>مدیریت سکه کاربران</p>
-        <p class="muted">به‌زودی</p>
-      </div>
-      <div class="card">
-        <h2>📢 اطلاعیه‌ها</h2>
-        <p>ارسال پیام به کاربران</p>
-        <p class="muted">به‌زودی</p>
-      </div>
-      <div class="card">
-        <h2>⚙️ تنظیمات</h2>
-        <p>تنظیمات سایت</p>
-        <p class="muted">به‌زودی</p>
-      </div>
+      <div class="card"><h2>🎵 آهنگ‌ها</h2><p>مدیریت آرشیو آهنگ‌ها</p><p class="muted">بخش مدیریت آهنگ‌ها در مرحله بعد تکمیل می‌شود.</p></div>
+      <div class="card"><h2>👥 کاربران</h2><p>مشاهده و مدیریت حساب‌ها</p><a class="link" href="/users.html">ورود به مدیریت کاربران</a></div>
+      <div class="card"><h2>🪙 کیف پول</h2><p>شارژ و کسر سکه کاربران</p><a class="link" href="/users.html">مدیریت سکه‌ها</a></div>
+      <div class="card"><h2>📢 اطلاعیه‌ها</h2><p>ارسال پیام به کاربران</p><p class="muted">در مرحله بعد تکمیل می‌شود.</p></div>
+      <div class="card"><h2>⚙️ تنظیمات</h2><p>تنظیمات سایت</p><p class="muted">در مرحله بعد تکمیل می‌شود.</p></div>
     </div>
   </section>
 </main>
@@ -114,29 +72,17 @@ form{display:flex;gap:10px;flex-wrap:wrap}
 const message = document.getElementById("message");
 const categoryMessage = document.getElementById("categoryMessage");
 const categoryList = document.getElementById("categoryList");
+const topupList = document.getElementById("topupList");
+const topupMessage = document.getElementById("topupMessage");
 
 async function checkAdmin(){
   try{
-    const response = await fetch("/api/admin/me", {
-      credentials:"same-origin"
-    });
-
-    if(!response.ok){
-      location.replace("/admin.html");
-      return;
-    }
-
+    const response = await fetch("/api/admin/me",{credentials:"same-origin"});
     const data = await response.json();
-
-    if(!data.success){
-      location.replace("/admin.html");
-      return;
-    }
-
+    if(!response.ok || !data.success){location.replace("/admin.html");return;}
     message.textContent = "خوش آمدی مدیر معین‌بن 👋";
     document.getElementById("dashboard").hidden = false;
-    await loadCategories();
-
+    await Promise.all([loadCategories(),loadTopups()]);
   }catch{
     message.textContent = "ارتباط با سرور برقرار نشد.";
   }
@@ -144,110 +90,96 @@ async function checkAdmin(){
 
 async function loadCategories(){
   categoryList.textContent = "در حال دریافت دسته‌ها...";
-
   try{
-    const response = await fetch("/api/admin/categories", {
-      credentials:"same-origin"
-    });
+    const response = await fetch("/api/admin/categories",{credentials:"same-origin"});
     const data = await response.json();
-
-    if(!response.ok || !data.success){
-      categoryList.textContent = data.message || "دریافت دسته‌ها ناموفق بود.";
-      return;
-    }
-
+    if(!response.ok || !data.success){categoryList.textContent=data.message||"دریافت دسته‌ها ناموفق بود.";return;}
     categoryList.replaceChildren();
-
-    if(data.categories.length === 0){
-      categoryList.textContent = "هنوز دسته‌بندی‌ای ثبت نشده است.";
-      return;
-    }
-
-    data.categories.forEach(category => {
-      const item = document.createElement("div");
-      item.className = "item";
-
-      const name = document.createElement("span");
-      name.textContent = category.name;
-
-      const button = document.createElement("button");
-      button.className = "delete";
-      button.textContent = "حذف";
-
-      button.addEventListener("click", () => {
-        deleteCategory(category.id);
-      });
-
-      item.append(name, button);
-      categoryList.appendChild(item);
+    if(!data.categories?.length){categoryList.textContent="هنوز دسته‌بندی‌ای ثبت نشده است.";return;}
+    data.categories.forEach(category=>{
+      const item=document.createElement("div");item.className="item";
+      const name=document.createElement("span");name.textContent=category.name;
+      const button=document.createElement("button");button.className="delete";button.textContent="حذف";
+      button.addEventListener("click",()=>deleteCategory(category.id));
+      item.append(name,button);categoryList.appendChild(item);
     });
-
-  }catch{
-    categoryList.textContent = "خطا در ارتباط با سرور.";
-  }
+  }catch{categoryList.textContent="خطا در ارتباط با سرور.";}
 }
 
-document.getElementById("categoryForm").addEventListener("submit", async event => {
+document.getElementById("categoryForm").addEventListener("submit",async event=>{
   event.preventDefault();
-
-  const input = document.getElementById("categoryName");
-  const name = input.value.trim();
-
-  if(!name) return;
-
-  categoryMessage.textContent = "در حال افزودن...";
-
+  const input=document.getElementById("categoryName");
+  const name=input.value.trim();if(!name)return;
+  categoryMessage.textContent="در حال افزودن...";
   try{
-    const response = await fetch("/api/admin/categories", {
-      method:"POST",
-      credentials:"same-origin",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({name})
-    });
-
-    const data = await response.json();
-    categoryMessage.textContent = data.message || "انجام نشد.";
-
-    if(response.ok && data.success){
-      input.value = "";
-      await loadCategories();
-    }
-  }catch{
-    categoryMessage.textContent = "خطا در ارتباط با سرور.";
-  }
+    const response=await fetch("/api/admin/categories",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({name})});
+    const data=await response.json();categoryMessage.textContent=data.message||"انجام نشد.";
+    if(response.ok&&data.success){input.value="";await loadCategories();}
+  }catch{categoryMessage.textContent="خطا در ارتباط با سرور.";}
 });
 
 async function deleteCategory(id){
-  if(!confirm("این دسته‌بندی حذف شود؟")) return;
-
-  categoryMessage.textContent = "در حال حذف...";
-
+  if(!confirm("این دسته‌بندی حذف شود؟"))return;
+  categoryMessage.textContent="در حال حذف...";
   try{
-    const response = await fetch("/api/admin/categories/" + id, {
-      method:"DELETE",
-      credentials:"same-origin"
-    });
-
-    const data = await response.json();
-    categoryMessage.textContent = data.message || "انجام نشد.";
-
-    if(response.ok && data.success){
-      await loadCategories();
-    }
-  }catch{
-    categoryMessage.textContent = "خطا در ارتباط با سرور.";
-  }
+    const response=await fetch("/api/admin/categories/"+id,{method:"DELETE",credentials:"same-origin"});
+    const data=await response.json();categoryMessage.textContent=data.message||"انجام نشد.";
+    if(response.ok&&data.success)await loadCategories();
+  }catch{categoryMessage.textContent="خطا در ارتباط با سرور.";}
 }
 
-document.getElementById("logout").addEventListener("click", async () => {
-  await fetch("/api/admin/logout", {
-    method:"POST",
-    credentials:"same-origin"
-  });
-  location.replace("/admin.html");
+async function loadTopups(){
+  topupList.textContent="در حال دریافت درخواست‌ها...";
+  try{
+    const response=await fetch("/api/admin/topup-requests",{credentials:"same-origin"});
+    const data=await response.json();
+    if(!response.ok||!data.success){topupList.textContent=data.message||"دریافت درخواست‌ها ناموفق بود.";return;}
+    const requests=data.requests||data.topup_requests||[];
+    topupList.replaceChildren();
+    if(!requests.length){topupList.textContent="در حال حاضر درخواست در انتظار وجود ندارد.";return;}
+    requests.forEach(request=>{
+      const item=document.createElement("div");item.className="item";
+      const info=document.createElement("div");
+      const user=document.createElement("strong");
+      user.textContent=(request.full_name||request.username||("کاربر شماره "+request.user_id));
+      const details=document.createElement("div");details.className="muted";
+      details.textContent="شناسه کاربر: "+request.user_id+" | درخواست: "+(request.created_at||"نامشخص");
+      info.append(user,details);
+      const button=document.createElement("button");button.className="success";button.textContent="شارژ سکه";
+      button.addEventListener("click",()=>chargeTopup(request.id,request.user_id));
+      item.append(info,button);topupList.appendChild(item);
+    });
+  }catch{topupList.textContent="خطا در دریافت درخواست‌ها.";}
+}
+
+async function chargeTopup(requestId,userId){
+  const raw=prompt("چند سکه به حساب این کاربر اضافه شود؟","10");
+  if(raw===null)return;
+  const amount=Number(raw);
+  if(!Number.isSafeInteger(amount)||amount<1){topupMessage.textContent="تعداد سکه باید عدد صحیح و بیشتر از صفر باشد.";return;}
+  if(!confirm(amount+" سکه به حساب کاربر اضافه شود؟"))return;
+  topupMessage.textContent="در حال شارژ...";
+  try{
+    const response=await fetch("/api/admin/topup-requests/"+requestId+"/charge",{
+      method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({amount})
+    });
+    const data=await response.json();
+    topupMessage.textContent=data.message||(data.success?"شارژ انجام شد.":"شارژ انجام نشد.");
+    if(response.ok&&data.success)await loadTopups();
+  }catch{topupMessage.textContent="خطا در ارتباط با سرور.";}
+}
+
+document.getElementById("logout").addEventListener("click",async()=>{
+  try{await fetch("/api/admin/logout",{method:"POST",credentials:"same-origin"});}finally{location.replace("/admin.html");}
 });
 
 checkAdmin();
 </script>
 </body>
 </html>
+'''
+
+path = Path("/mnt/data/dashboard.html")
+path.write_text(html, encoding="utf-8")
+print(f"فایل آماده شد: {path.name} | {len(html.splitlines())} خط")
