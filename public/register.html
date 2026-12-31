@@ -1,0 +1,197 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ثبت‌نام | معین‌بن</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #071426, #142b48);
+      color: white;
+    }
+
+    .register-box {
+      width: 100%;
+      max-width: 430px;
+      padding: 30px 25px;
+      border: 1px solid #c9a34a;
+      border-radius: 20px;
+      background: #10233b;
+      box-shadow: 0 15px 40px #0006;
+    }
+
+    h1 {
+      text-align: center;
+      color: #e2bd69;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #b9c5d5;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 8px;
+      color: #e2bd69;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #52657c;
+      border-radius: 10px;
+      background: #09182a;
+      color: white;
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #e2bd69;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #d6ad58;
+      color: #101b2b;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .message {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 9px;
+      background: #293c50;
+      color: #f1d58e;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13px;
+      line-height: 2.2;
+    }
+
+    a {
+      color: #e2bd69;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="register-box">
+    <h1>معین‌بن</h1>
+    <div class="subtitle">ساخت حساب کاربری جدید</div>
+
+    <form id="registerForm">
+
+      <label for="fullname">نام و نام خانوادگی</label>
+      <input
+        id="fullname"
+        type="text"
+        placeholder="نام خود را وارد کنید"
+        required
+      >
+
+      <label for="username">نام کاربری</label>
+      <input
+        id="username"
+        type="text"
+        placeholder="یک نام کاربری انتخاب کنید"
+        required
+      >
+
+      <label for="phone">شماره موبایل</label>
+      <input
+        id="phone"
+        type="tel"
+        placeholder="شماره موبایل"
+        required
+      >
+
+      <label for="password">رمز عبور</label>
+      <input
+        id="password"
+        type="password"
+        placeholder="رمز عبور دلخواه"
+        required
+        minlength="8"
+      >
+
+      <label for="confirmPassword">تکرار رمز عبور</label>
+      <input
+        id="confirmPassword"
+        type="password"
+        placeholder="رمز عبور را دوباره وارد کنید"
+        required
+        minlength="8"
+      >
+
+      <button type="submit">ساخت حساب کاربری</button>
+
+      <div class="message" id="message" role="status"></div>
+    </form>
+
+    <div class="links">
+      قبلاً حساب ساخته‌ای؟
+      <a href="/login.html">ورود به حساب</a>
+      <br>
+      <a href="/">بازگشت به صفحه اصلی</a>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const password = document.getElementById("password").value;
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      message.style.display = "block";
+
+      if (password !== confirmPassword) {
+        message.textContent = "رمز عبور و تکرار آن یکسان نیستند.";
+        return;
+      }
+
+      message.textContent =
+        "ظاهر صفحه ثبت‌نام آماده است؛ ثبت‌نام واقعی پس از اتصال به سرور فعال می‌شود.";
+    });
+  </script>
+
+</body>
+</html>
+```
