@@ -1,0 +1,237 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پروفایل کاربری | معین‌بن</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #071426, #142b48);
+      color: #fff;
+      padding: 25px 15px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      color: #e2bd69;
+      font-size: 23px;
+    }
+
+    header a, .back {
+      color: #e2bd69;
+      text-decoration: none;
+    }
+
+    .card {
+      background: #10233b;
+      border: 1px solid #b99449;
+      border-radius: 18px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px #0004;
+    }
+
+    .avatar {
+      width: 85px;
+      height: 85px;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #d6ad58;
+      color: #10233b;
+      font-size: 35px;
+      font-weight: bold;
+    }
+
+    h2 {
+      text-align: center;
+      color: #e2bd69;
+      font-size: 19px;
+    }
+
+    .info {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid #ffffff20;
+      font-size: 14px;
+    }
+
+    .info:last-child {
+      border-bottom: none;
+    }
+
+    .value {
+      color: #e2bd69;
+      text-align: left;
+    }
+
+    .coin-card {
+      text-align: center;
+      background: linear-gradient(135deg, #253c57, #10233b);
+    }
+
+    .coin-number {
+      color: #e2bd69;
+      font-size: 36px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .coin-card p {
+      color: #c3ccda;
+      font-size: 13px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #d6ad58;
+      color: #10233b;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .logout {
+      background: #873f48;
+      color: white;
+    }
+
+    .notice {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 9px;
+      background: #293c50;
+      color: #f1d58e;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      color: #8fa1b8;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <h1>معین‌بن</h1>
+      <a href="/">صفحه اصلی ←</a>
+    </header>
+
+    <section class="card">
+      <div class="avatar">م</div>
+      <h2>پروفایل کاربری</h2>
+
+      <div class="info">
+        <span>نام کاربر</span>
+        <span class="value">پس از ورود</span>
+      </div>
+
+      <div class="info">
+        <span>نام کاربری</span>
+        <span class="value">---</span>
+      </div>
+
+      <div class="info">
+        <span>شماره موبایل</span>
+        <span class="value">---</span>
+      </div>
+
+      <div class="info">
+        <span>وضعیت حساب</span>
+        <span class="value">در انتظار اتصال سرور</span>
+      </div>
+    </section>
+
+    <section class="card coin-card">
+      <h2>کیف پول آهنگی</h2>
+      <div class="coin-number">---</div>
+      <p>موجودی سکه پس از ورود به حساب نمایش داده می‌شود.</p>
+
+      <button id="requestCoin">
+        درخواست افزایش سکه آهنگی
+      </button>
+
+      <div class="notice" id="coinNotice">
+        برای افزایش سکه آهنگی کلمه «سکه» را به
+        @ghane_english در ایتا ارسال نمایید.
+        <br>
+        درخواست افزایش سکه در نسخه متصل به سرور ثبت خواهد شد.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>امکانات حساب</h2>
+
+      <div class="info">
+        <span>تاریخچه آهنگ‌ها</span>
+        <span class="value">به‌زودی</span>
+      </div>
+
+      <div class="info">
+        <span>دانلودهای من</span>
+        <span class="value">به‌زودی</span>
+      </div>
+
+      <button class="logout" id="logout">
+        خروج از حساب
+      </button>
+
+      <div class="notice" id="logoutNotice">
+        خروج واقعی پس از اتصال سیستم ورود فعال خواهد شد.
+      </div>
+    </section>
+
+    <footer>
+      © تمامی حقوق برای معین‌بن محفوظ است.
+    </footer>
+
+  </main>
+
+  <script>
+    document.getElementById("requestCoin").addEventListener("click", () => {
+      document.getElementById("coinNotice").style.display = "block";
+    });
+
+    document.getElementById("logout").addEventListener("click", () => {
+      document.getElementById("logoutNotice").style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
+```
