@@ -1,3 +1,4 @@
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -8,35 +9,11 @@ function json(data, status = 200) {
   });
 }
 
-// دریافت تاریخچه تراکنش‌های کاربر
-export async function getWalletHistory(db, userId) {
-  const result = await db.prepare(`
-    SELECT
-      id,
-      amount,
-      balance_after,
-      type,
-      description,
-      created_at
-    FROM wallet_transactions
-    WHERE user_id = ?
-    ORDER BY id DESC
-    LIMIT 100
-  `).bind(userId).all();
-
-  return json({
-    success: true,
-    transactions: result.results || []
-  });
-}
-
-// دریافت موجودی کیف پول
 export async function getWalletBalance(db, userId) {
   const user = await db.prepare(`
     SELECT credits
     FROM users
     WHERE id = ?
-      AND is_active = 1
   `).bind(userId).first();
 
   if (!user) {
@@ -52,13 +29,31 @@ export async function getWalletBalance(db, userId) {
   });
 }
 
-// دریافت خلاصه کیف پول
+export async function getWalletHistory(db, userId) {
+  const result = await db.prepare(`
+    SELECT
+      id,
+      amount,
+      transaction_type,
+      description,
+      created_at
+    FROM wallet_transactions
+    WHERE user_id = ?
+    ORDER BY id DESC
+    LIMIT 100
+  `).bind(userId).all();
+
+  return json({
+    success: true,
+    transactions: result.results || []
+  });
+}
+
 export async function getWalletSummary(db, userId) {
   const user = await db.prepare(`
     SELECT credits
     FROM users
     WHERE id = ?
-      AND is_active = 1
   `).bind(userId).first();
 
   if (!user) {
@@ -84,6 +79,6 @@ export async function getWalletSummary(db, userId) {
   return json({
     success: true,
     balance: user.credits,
-    transactions: stats
+    statistics: stats
   });
 }
