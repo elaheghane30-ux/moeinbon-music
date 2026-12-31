@@ -9,14 +9,39 @@ function json(data, status = 200) {
   });
 }
 
+function validAmount(amount) {
+  return Number.isSafeInteger(Number(amount)) &&
+    Number(amount) > 0 &&
+    Number(amount) <= 1000000;
+}
+
 // ثبت درخواست افزایش سکه
 export async function createTopupRequest(db, userId) {
   try {
+    const result = await db.prepare(`
+      INSERT INTO topup_requests (user_id, status)
+      SELECT ?, 'pending'
+      WHERE EXISTS (
+        SELECT 1 FROM users
+        WHERE id = ? AND is_active = 1
+      )
+      AND NOT EXISTS (
+        SELECT 1 FROM topup_requests
+        WHERE user_id = ? AND status = 'pending'
+      )
+    `).bind(userId, userId, userId).run();
+
+    if (result.meta.changes === 1) {
+      return json({
+        success: true,
+        request_id: result.meta.last_row_id,
+        message: "درخواست افزایش سکه ثبت شد."
+      }, 201);
+    }
+
     const user = await db.prepare(`
-      SELECT id
-      FROM users
-      WHERE id = ?
-        AND is_active = 1
+      SELECT id FROM users
+      WHERE id = ? AND is_active = 1
     `).bind(userId).first();
 
     if (!user) {
@@ -27,52 +52,31 @@ export async function createTopupRequest(db, userId) {
     }
 
     const pending = await db.prepare(`
-      SELECT id
-      FROM topup_requests
-      WHERE user_id = ?
-        AND status = 'pending'
+      SELECT id FROM topup_requests
+      WHERE user_id = ? AND status = 'pending'
       LIMIT 1
     `).bind(userId).first();
 
-    if (pending) {
-      return json({
-        success: true,
-        already_pending: true,
-        request_id: pending.id,
-        message: "درخواست قبلی شما هنوز در انتظار بررسی مدیر است."
-      });
-    }
-
-    const result = await db.prepare(`
-      INSERT INTO topup_requests (
-        user_id,
-        status
-      )
-      VALUES (?, 'pending')
-    `).bind(userId).run();
-
     return json({
       success: true,
-      request_id: result.meta.last_row_id,
-      message: "درخواست افزایش سکه ثبت شد."
-    }, 201);
+      already_pending: true,
+      request_id: pending?.id || null,
+      message: "درخواست قبلی شما هنوز در انتظار بررسی است."
+    });
 
-  } catch (error) {
+  } catch {
     return json({
       success: false,
-      message: "ثبت درخواست افزایش سکه ناموفق بود."
+      message: "ثبت درخواست ناموفق بود."
     }, 500);
   }
 }
 
-// مشاهده درخواست‌های کاربر
+// تاریخچه درخواست‌های کاربر
 export async function getUserTopupRequests(db, userId) {
   try {
     const result = await db.prepare(`
-      SELECT
-        id,
-        status,
-        created_at
+      SELECT id, status, created_at
       FROM topup_requests
       WHERE user_id = ?
       ORDER BY id DESC
@@ -84,15 +88,15 @@ export async function getUserTopupRequests(db, userId) {
       requests: result.results || []
     });
 
-  } catch (error) {
+  } catch {
     return json({
       success: false,
-      message: "دریافت درخواست‌ها ناموفق بود."
+      message: "دریافت تاریخچه درخواست‌ها ناموفق بود."
     }, 500);
   }
 }
 
-// مشاهده درخواست‌های در انتظار توسط مدیر
+// فهرست درخواست‌های در انتظار مدیر
 export async function getPendingTopupRequests(db) {
   try {
     const result = await db.prepare(`
@@ -116,10 +120,123 @@ export async function getPendingTopupRequests(db) {
       requests: result.results || []
     });
 
-  } catch (error) {
+  } catch {
     return json({
       success: false,
-      message: "دریافت درخواست‌های افزایش سکه ناموفق بود."
+      message: "دریافت درخواست‌های مدیر ناموفق بود."
+    }, 500);
+  }
+}
+
+// شارژ درخواست و ثبت تراکنش کیف پول
+export async function processTopupRequest(db, requestId, amount) {
+  try {
+    if (!validAmount(amount)) {
+      return json({
+        success: false,
+        message: "مقدار سکه معتبر نیست."
+      }, 400);
+    }
+
+    const value = Number(amount);
+
+    const results = await db.batch([
+      db.prepare(`
+        UPDATE users
+        SET credits = credits + ?
+        WHERE id = (
+          SELECT user_id
+          FROM topup_requests
+          WHERE id = ? AND status = 'pending'
+        )
+      `).bind(value, requestId),
+
+      db.prepare(`
+        INSERT INTO wallet_transactions
+          (user_id, amount, balance_after, type, description)
+        SELECT
+          id,
+          ?,
+          credits,
+          'topup_request',
+          'شارژ از طریق درخواست افزایش سکه'
+        FROM users
+        WHERE id = (
+          SELECT user_id
+          FROM topup_requests
+          WHERE id = ? AND status = 'pending'
+        )
+        AND changes() = 1
+      `).bind(value, requestId),
+
+      db.prepare(`
+        UPDATE topup_requests
+        SET status = 'completed'
+        WHERE id = ?
+          AND status = 'pending'
+          AND changes() = 1
+      `).bind(requestId)
+    ]);
+
+    if (
+      results[0].meta.changes !== 1 ||
+      results[1].meta.changes !== 1 ||
+      results[2].meta.changes !== 1
+    ) {
+      return json({
+        success: false,
+        message: "درخواست پیدا نشد یا قبلاً بررسی شده است."
+      }, 409);
+    }
+
+    const request = await db.prepare(`
+      SELECT tr.user_id, u.credits
+      FROM topup_requests tr
+      JOIN users u ON u.id = tr.user_id
+      WHERE tr.id = ?
+    `).bind(requestId).first();
+
+    return json({
+      success: true,
+      user_id: request.user_id,
+      credits: Number(request.credits),
+      message: "درخواست با موفقیت شارژ شد."
+    });
+
+  } catch {
+    return json({
+      success: false,
+      message: "شارژ درخواست ناموفق بود."
+    }, 500);
+  }
+}
+
+// رد درخواست توسط مدیر
+export async function rejectTopupRequest(db, requestId) {
+  try {
+    const result = await db.prepare(`
+      UPDATE topup_requests
+      SET status = 'rejected'
+      WHERE id = ?
+        AND status = 'pending'
+    `).bind(requestId).run();
+
+    if (result.meta.changes !== 1) {
+      return json({
+        success: false,
+        message: "درخواست پیدا نشد یا قبلاً بررسی شده است."
+      }, 404);
+    }
+
+    return json({
+      success: true,
+      message: "درخواست افزایش سکه رد شد."
+    });
+
+  } catch {
+    return json({
+      success: false,
+      message: "رد درخواست ناموفق بود."
     }, 500);
   }
 }
