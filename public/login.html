@@ -1,296 +1,129 @@
-```html
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0e192b">
 <title>ورود به معین‌بن</title>
-
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+ font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(145deg,#07152f,#102b50);
+ color:#fff
 }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Tahoma, sans-serif;
-  background:
-    radial-gradient(circle at top, #263d60, transparent 55%),
-    #0e192b;
-  color: white;
-  display: flex;
-  flex-direction: column;
+.card{
+ width:100%;max-width:420px;padding:32px 25px;
+ border:1px solid #c6a34b;border-radius:20px;
+ background:#0b1d38;box-shadow:0 15px 45px #0006
 }
-
-.header {
-  padding: 20px;
-  border-bottom: 1px solid #dcb65360;
-  background: #192944;
+.logo{text-align:center;color:#e2bd62;font-size:30px;font-weight:bold}
+.subtitle{text-align:center;color:#bdc9d9;margin:12px 0 28px}
+label{display:block;margin:17px 0 9px;font-size:14px}
+input{
+ width:100%;padding:14px;border-radius:10px;
+ border:1px solid #52647c;background:#102744;
+ color:white;font-size:15px;outline:none
 }
-
-.header a {
-  color: #e8c16c;
-  text-decoration: none;
-  font-size: 23px;
-  font-weight: bold;
+input:focus{border-color:#e2bd62}
+.password{display:flex;gap:8px}
+.password button{
+ border:1px solid #c6a34b;background:#172f4d;
+ color:#e2bd62;border-radius:10px;padding:0 12px
 }
-
-.container {
-  width: 100%;
-  max-width: 430px;
-  margin: auto;
-  padding: 25px 18px;
+.submit{
+ width:100%;margin-top:25px;padding:15px;
+ border:0;border-radius:10px;background:#d5b45c;
+ color:#10203b;font-weight:bold;font-size:16px;cursor:pointer
 }
-
-.login-card {
-  background: linear-gradient(145deg, #203655, #14233d);
-  border: 1px solid #dcb65360;
-  border-radius: 22px;
-  padding: 30px 24px;
-  box-shadow: 0 15px 40px #00000035;
-}
-
-.logo {
-  width: 65px;
-  height: 65px;
-  margin: 0 auto 15px;
-  display: grid;
-  place-items: center;
-  border-radius: 19px;
-  background: #dcb653;
-  color: #17243a;
-  font-size: 38px;
-}
-
-h1 {
-  text-align: center;
-  color: #e8c16c;
-  font-size: 23px;
-  margin-bottom: 10px;
-}
-
-.subtitle {
-  text-align: center;
-  color: #b9c5d7;
-  font-size: 13px;
-  line-height: 2;
-  margin-bottom: 28px;
-}
-
-label {
-  display: block;
-  margin: 17px 0 9px;
-  color: #e8c16c;
-  font-size: 13px;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  border-radius: 10px;
-  border: 1px solid #536783;
-  background: #101d31;
-  color: white;
-  outline: none;
-  font-family: inherit;
-  font-size: 14px;
-}
-
-input:focus {
-  border-color: #dcb653;
-}
-
-.password-box {
-  position: relative;
-}
-
-.password-box input {
-  padding-left: 65px;
-}
-
-.show-password {
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: 0;
-  background: transparent;
-  color: #e8c16c;
-  font-family: inherit;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.login-button {
-  width: 100%;
-  margin-top: 25px;
-  padding: 14px;
-  border: 0;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #e8c16c, #c99c3c);
-  color: #17243a;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.login-button:hover {
-  filter: brightness(1.08);
-}
-
-.register-text {
-  text-align: center;
-  margin-top: 23px;
-  color: #b9c5d7;
-  font-size: 13px;
-  line-height: 2;
-}
-
-.register-text a {
-  color: #e8c16c;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.back-link {
-  display: block;
-  text-align: center;
-  margin-top: 20px;
-  color: #aab8cc;
-  text-decoration: none;
-  font-size: 13px;
-}
-
-.notice {
-  display: none;
-  margin-top: 17px;
-  padding: 12px;
-  border-radius: 10px;
-  background: #dcb65318;
-  border: 1px solid #dcb65360;
-  color: #f0d18a;
-  font-size: 12px;
-  line-height: 2;
-  text-align: center;
-}
-
-footer {
-  text-align: center;
-  color: #8494ad;
-  padding: 20px;
-  font-size: 12px;
-}
-
+.submit:disabled{opacity:.6;cursor:wait}
+.links{text-align:center;margin-top:22px;color:#c5cfdd;font-size:14px}
+a{color:#e2bd62;text-decoration:none}
+.message{display:none;margin-top:16px;padding:12px;border-radius:9px;font-size:13px;line-height:1.8}
+.error{display:block;background:#51252b;color:#ffd5d5}
+.success{display:block;background:#174532;color:#d5ffe6}
 </style>
 </head>
-
 <body>
+<main class="card">
+ <div class="logo">معین‌بن</div>
+ <div class="subtitle">به دنیای موسیقی خوش آمدید 🎵</div>
 
-<header class="header">
-  <a href="/">♫ معین‌بن</a>
-</header>
+ <form id="loginForm">
+  <label for="username">نام کاربری</label>
+  <input id="username" name="username" autocomplete="username"
+   placeholder="نام کاربری خود را وارد کنید" required>
 
-<main class="container">
+  <label for="password">رمز عبور</label>
+  <div class="password">
+   <input id="password" name="password" type="password"
+    autocomplete="current-password" placeholder="رمز عبور" required>
+   <button type="button" id="togglePassword">نمایش</button>
+  </div>
 
-  <section class="login-card">
+  <button class="submit" id="submitButton" type="submit">ورود به حساب</button>
+  <div id="message" class="message" role="status"></div>
+ </form>
 
-    <div class="logo">♫</div>
-
-    <h1>خوش آمدید!</h1>
-
-    <p class="subtitle">
-      برای ورود به حساب کاربری معین‌بن اطلاعات خود را وارد کنید.
-    </p>
-
-    <form id="loginForm">
-
-      <label for="username">
-        نام کاربری یا شماره موبایل
-      </label>
-
-      <input
-        id="username"
-        type="text"
-        placeholder="نام کاربری خود را وارد کنید"
-        autocomplete="username"
-        required
-      >
-
-      <label for="password">
-        رمز عبور
-      </label>
-
-      <div class="password-box">
-        <input
-          id="password"
-          type="password"
-          placeholder="رمز عبور"
-          autocomplete="current-password"
-          required
-        >
-
-        <button
-          type="button"
-          class="show-password"
-          onclick="togglePassword()"
-        >
-          نمایش
-        </button>
-      </div>
-
-      <button class="login-button" type="submit">
-        ورود به حساب
-      </button>
-
-      <div class="notice" id="notice">
-        اتصال ورود به سرور در مرحله برنامه‌نویسی تکمیل خواهد شد.
-      </div>
-
-    </form>
-
-    <div class="register-text">
-      هنوز حساب کاربری نداری؟
-      <a href="/register.html">ثبت‌نام کن</a>
-    </div>
-
-    <a href="/" class="back-link">
-      ← بازگشت به صفحه اصلی
-    </a>
-
-  </section>
-
+ <div class="links">
+  حساب کاربری ندارید؟
+  <a href="/register.html">ثبت‌نام کنید</a>
+  <br><br>
+  <a href="/">بازگشت به صفحه اصلی</a>
+ </div>
 </main>
 
-<footer>
-  تمام حقوق متعلق به معین‌بن است.
-</footer>
-
 <script>
-function togglePassword() {
-  const password = document.getElementById("password");
-  const button = document.querySelector(".show-password");
+const form=document.getElementById("loginForm");
+const password=document.getElementById("password");
+const toggle=document.getElementById("togglePassword");
+const message=document.getElementById("message");
+const submitButton=document.getElementById("submitButton");
 
-  if (password.type === "password") {
-    password.type = "text";
-    button.textContent = "مخفی";
-  } else {
-    password.type = "password";
-    button.textContent = "نمایش";
-  }
-}
+toggle.addEventListener("click",()=>{
+ const showing=password.type==="text";
+ password.type=showing?"password":"text";
+ toggle.textContent=showing?"نمایش":"مخفی";
+});
 
-document.getElementById("loginForm").addEventListener(
-  "submit",
-  function(event) {
-    event.preventDefault();
-    document.getElementById("notice").style.display = "block";
+form.addEventListener("submit",async(event)=>{
+ event.preventDefault();
+ message.className="message";
+ message.textContent="";
+ submitButton.disabled=true;
+ submitButton.textContent="در حال ورود...";
+
+ try{
+  const response=await fetch("/api/auth/login",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   credentials:"same-origin",
+   body:JSON.stringify({
+    username:document.getElementById("username").value.trim(),
+    password:password.value
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.message||"نام کاربری یا رمز عبور صحیح نیست.");
   }
-);
+
+  message.textContent="ورود موفقیت‌آمیز بود؛ در حال انتقال...";
+  message.className="message success";
+  window.location.href="/profile.html";
+
+ }catch(error){
+  message.textContent=error.message||"ارتباط با سرور برقرار نشد.";
+  message.className="message error";
+ }finally{
+  submitButton.disabled=false;
+  submitButton.textContent="ورود به حساب";
+ }
+});
 </script>
-
 </body>
 </html>
-```
