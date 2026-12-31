@@ -1,429 +1,66 @@
+from pathlib import Path
 
-<!DOCTYPE html>
+html = r'''<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مدیریت کاربران | معین‌بن</title>
 <style>
-:root {
-  --navy:#101b36;
-  --navy2:#19294b;
-  --gold:#d9b45b;
-  --bg:#f3f5fa;
-  --white:#fff;
-  --text:#202b40;
-  --muted:#778198;
-  --green:#16875c;
-  --red:#c43e4c;
-  --border:#e5e9f1;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-header{
-  background:linear-gradient(135deg,var(--navy),var(--navy2));
-  color:white;
-  padding:22px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-}
-.brand{font-size:23px;font-weight:bold;color:var(--gold)}
-header a{color:white;text-decoration:none;margin:5px}
-main{max-width:1200px;margin:30px auto;padding:0 16px}
-h1{font-size:25px;margin-bottom:8px}
-.subtitle{color:var(--muted);font-size:13px;margin-bottom:25px}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:15px;
-  margin-bottom:22px;
-}
-.stat,.panel{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:20px;
-}
-.stat span{color:var(--muted);font-size:13px}
-.stat strong{display:block;font-size:27px;margin-top:12px;color:var(--navy)}
-.panel{overflow:hidden}
-.toolbar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:18px;
-}
-input{
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:12px;
-  font-family:inherit;
-  outline:none;
-  min-width:200px;
-  max-width:100%;
-}
-input:focus{border-color:var(--gold)}
-button{
-  border:0;
-  border-radius:8px;
-  padding:9px 12px;
-  font-family:inherit;
-  cursor:pointer;
-  font-size:12px;
-  margin:2px;
-}
-button:disabled{opacity:.5;cursor:not-allowed}
-.primary{background:var(--navy);color:white}
-.gold{background:var(--gold);color:#17213a}
-.green{background:#e2f5ed;color:var(--green)}
-.red{background:#fdebed;color:var(--red)}
-.gray{background:#edf0f5;color:#44516a}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:760px}
-th,td{
-  padding:14px 10px;
-  text-align:right;
-  border-bottom:1px solid var(--border);
-  font-size:13px;
-}
-th{background:#f7f8fb;color:#59657c}
-.status{
-  display:inline-block;
-  border-radius:20px;
-  padding:6px 10px;
-  font-size:11px;
-}
-.active{background:#e2f5ed;color:var(--green)}
-.inactive{background:#fdebed;color:var(--red)}
-.actions{min-width:230px}
-.empty,.message{
-  padding:22px;
-  text-align:center;
-  color:var(--muted);
-}
-.message{display:none;border-radius:10px;margin-bottom:15px}
-.message.error{display:block;background:#fdebed;color:var(--red)}
-.message.success{display:block;background:#e2f5ed;color:var(--green)}
-footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
-@media(max-width:600px){
-  header{padding:18px}
-  h1{font-size:21px}
-  .stat{padding:15px}
-}
+:root{--bg:#071426;--panel:#10243d;--panel2:#0b1c31;--gold:#e7bd62;--text:#f4f6fa;--muted:#a9b6c8;--line:#29405c;--green:#35c58a;--red:#ff7373}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071426,#0c2038);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px max(16px,calc((100% - 1100px)/2));border-bottom:1px solid var(--line);background:#08172bdc;position:sticky;top:0;z-index:2}
+h1{font-size:21px;margin:0;color:var(--gold)}a{color:var(--gold);text-decoration:none}.wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.muted{color:var(--muted);font-size:13px}
+button,input{font:inherit;border-radius:10px;padding:10px 12px}button{border:0;background:var(--gold);color:#172235;font-weight:bold;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.secondary{background:#243b56;color:#fff}.danger{background:#8e343c;color:#fff}.success{background:#176c50;color:#fff}
+input{width:100%;border:1px solid var(--line);background:#08182b;color:#fff;outline:none}.search{max-width:360px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat,.tablebox{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.stat strong{display:block;font-size:24px;color:var(--gold);margin-top:8px}
+.tablebox{overflow:hidden;padding:0}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:right;padding:13px 12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--gold);background:var(--panel2)}tr:last-child td{border-bottom:0}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:8px 10px;font-size:12px}.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px}.on{background:#124b3a;color:#8df0c2}.off{background:#542b32;color:#ffc0c0}.empty{text-align:center;padding:30px;color:var(--muted)}.notice{margin:14px 0;padding:12px;border-radius:10px;background:#173653;color:#dbeaff;display:none}.error{background:#51252d;color:#ffd0d0}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.wrap{margin-top:16px}header{padding:14px 16px}h1{font-size:18px}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="brand">🎵 معین‌بن</div>
-  <nav>
-    <a href="/dashboard.html">داشبورد</a>
-    <a href="/admin.html">مدیریت</a>
-  </nav>
-</header>
-
-<main>
-  <h1>مدیریت کاربران</h1>
-  <div class="subtitle">مدیریت حساب‌ها، موجودی سکه و وضعیت کاربران</div>
-
-  <div id="message" class="message"></div>
-
+<header><h1>مدیریت کاربران معین‌بن</h1><a href="/dashboard.html">بازگشت به پنل مدیریت ←</a></header>
+<main class="wrap">
+  <div class="top">
+    <div><h2 style="margin:0 0 7px">حساب‌های کاربری</h2><div class="muted">مدیریت وضعیت، موجودی سکه و حساب کاربران</div></div>
+    <input id="search" class="search" type="search" placeholder="جست‌وجو با نام، نام کاربری یا موبایل">
+  </div>
+  <div id="notice" class="notice"></div>
   <section class="stats">
-    <div class="stat">
-      <span>تعداد کل کاربران</span>
-      <strong id="totalUsers">۰</strong>
-    </div>
-    <div class="stat">
-      <span>مجموع سکه کاربران</span>
-      <strong id="totalCredits">۰</strong>
-    </div>
-    <div class="stat">
-      <span>حساب‌های فعال</span>
-      <strong id="activeUsers">۰</strong>
-    </div>
-    <div class="stat">
-      <span>حساب‌های غیرفعال</span>
-      <strong id="inactiveUsers">۰</strong>
-    </div>
+    <div class="stat"><span class="muted">تعداد کل کاربران</span><strong id="total">—</strong></div>
+    <div class="stat"><span class="muted">حساب‌های فعال</span><strong id="active">—</strong></div>
+    <div class="stat"><span class="muted">مجموع سکه کاربران</span><strong id="credits">—</strong></div>
   </section>
-
-  <section class="panel">
-    <div class="toolbar">
-      <h3>فهرست کاربران</h3>
-      <input
-        id="search"
-        type="search"
-        placeholder="جست‌وجوی نام کاربری..."
-        autocomplete="off"
-      >
-      <button class="primary" onclick="loadUsers()">بروزرسانی</button>
-    </div>
-
-    <div class="table-wrap">
+  <section class="tablebox">
+    <div class="table-scroll">
       <table>
-        <thead>
-          <tr>
-            <th>شناسه</th>
-            <th>نام کاربری</th>
-            <th>موجودی سکه</th>
-            <th>وضعیت حساب</th>
-            <th>تاریخ عضویت</th>
-            <th>عملیات</th>
-          </tr>
-        </thead>
-        <tbody id="usersBody">
-          <tr><td colspan="6" class="empty">در حال دریافت کاربران...</td></tr>
-        </tbody>
+        <thead><tr><th>کاربر</th><th>نام کاربری</th><th>موبایل</th><th>سکه</th><th>وضعیت</th><th>تاریخ عضویت</th><th>عملیات</th></tr></thead>
+        <tbody id="users"><tr><td colspan="7" class="empty">در حال دریافت کاربران…</td></tr></tbody>
       </table>
     </div>
-    <div id="emptyState" class="empty" hidden>کاربری پیدا نشد.</div>
   </section>
 </main>
-
-<footer>مدیریت کاربران سامانه معین‌بن 🎵</footer>
-
 <script>
-let users = [];
-let busy = false;
-
-const $ = id => document.getElementById(id);
-
-function faNumber(value) {
-  return Number(value || 0).toLocaleString("fa-IR");
-}
-
-function showMessage(message, type = "success") {
-  const box = $("message");
-  box.textContent = message;
-  box.className = "message " + type;
-  setTimeout(() => {
-    box.className = "message";
-  }, 4000);
-}
-
-async function api(path, options = {}) {
-  const response = await fetch(path, {
-    credentials: "same-origin",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {})
-    }
-  });
-
-  let data;
-  try {
-    data = await response.json();
-  } catch {
-    throw new Error("پاسخ سرور قابل خواندن نیست.");
-  }
-
-  if (!response.ok || !data.success) {
-    if (response.status === 401) {
-      location.href = "/admin.html";
-      throw new Error("نشست مدیر منقضی شده است.");
-    }
-    throw new Error(data.message || "خطا در ارتباط با سرور.");
-  }
-
-  return data;
-}
-
-async function loadUsers() {
-  $("usersBody").innerHTML =
-    '<tr><td colspan="6" class="empty">در حال دریافت...</td></tr>';
-
-  try {
-    const data = await api("/api/admin/users");
-    users = Array.isArray(data.users) ? data.users : [];
-    updateStats();
-    renderUsers();
-  } catch (error) {
-    $("usersBody").innerHTML =
-      '<tr><td colspan="6" class="empty">دریافت کاربران ناموفق بود.</td></tr>';
-    showMessage(error.message, "error");
-  }
-}
-
-function updateStats() {
-  const totalCredits = users.reduce(
-    (sum, user) => sum + Number(user.credits || 0), 0
-  );
-
-  $("totalUsers").textContent = faNumber(users.length);
-  $("totalCredits").textContent = faNumber(totalCredits);
-  $("activeUsers").textContent =
-    faNumber(users.filter(u => Number(u.is_active) === 1).length);
-  $("inactiveUsers").textContent =
-    faNumber(users.filter(u => Number(u.is_active) === 0).length);
-}
-
-function renderUsers() {
-  const query = $("search").value.trim().toLowerCase();
-
-  const filtered = users.filter(user =>
-    String(user.username).toLowerCase().includes(query)
-  );
-
-  $("emptyState").hidden = filtered.length !== 0;
-
-  if (!filtered.length) {
-    $("usersBody").innerHTML = "";
-    return;
-  }
-
-  $("usersBody").innerHTML = filtered.map(user => {
-    const active = Number(user.is_active) === 1;
-
-    const status = active
-      ? '<span class="status active">فعال</span>'
-      : '<span class="status inactive">غیرفعال</span>';
-
-    const action = active
-      ? `<button class="red" onclick="changeStatus(${user.id},0)">غیرفعال‌سازی</button>`
-      : `<button class="green" onclick="changeStatus(${user.id},1)">فعال‌سازی</button>`;
-
-    return `
-      <tr>
-        <td>${faNumber(user.id)}</td>
-        <td>${escapeHTML(user.username)}</td>
-        <td>${faNumber(user.credits)}</td>
-        <td>${status}</td>
-        <td>${escapeHTML(user.created_at || "-")}</td>
-        <td class="actions">
-          <button class="gold" onclick="chargeUser(${user.id})">شارژ سکه</button>
-          <button class="gray" onclick="deductUser(${user.id})">کاهش سکه</button>
-          ${action}
-          <button class="red" onclick="deleteUser(${user.id})">حذف حساب</button>
-        </td>
-      </tr>
-    `;
-  }).join("");
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-async function changeStatus(id, status) {
-  const user = users.find(u => Number(u.id) === Number(id));
-  if (!user) return;
-
-  const action = status === 1 ? "فعال" : "غیرفعال";
-
-  if (!confirm(`حساب ${user.username} ${action} شود؟`)) return;
-
-  try {
-    const data = await api(`/api/admin/users/${id}/status`, {
-      method: "POST",
-      body: JSON.stringify({ is_active: status })
-    });
-
-    showMessage(data.message);
-    await loadUsers();
-  } catch (error) {
-    showMessage(error.message, "error");
-  }
-}
-
-async function chargeUser(id) {
-  const amount = Number(prompt("تعداد سکه برای شارژ را وارد کنید:"));
-
-  if (!Number.isSafeInteger(amount) || amount <= 0) {
-    showMessage("مقدار سکه معتبر نیست.", "error");
-    return;
-  }
-
-  try {
-    const data = await api(`/api/admin/users/${id}/credits`, {
-      method: "POST",
-      body: JSON.stringify({ amount })
-    });
-
-    showMessage(data.message);
-    await loadUsers();
-  } catch (error) {
-    showMessage(error.message, "error");
-  }
-}
-
-async function deductUser(id) {
-  const user = users.find(u => Number(u.id) === Number(id));
-  if (!user) return;
-
-  const amount = Number(prompt(
-    `موجودی فعلی: ${user.credits} سکه\nتعداد سکه برای کاهش:`
-  ));
-
-  if (!Number.isSafeInteger(amount) || amount <= 0) {
-    showMessage("مقدار سکه معتبر نیست.", "error");
-    return;
-  }
-
-  if (amount > Number(user.credits)) {
-    showMessage("موجودی کاربر کافی نیست.", "error");
-    return;
-  }
-
-  if (!confirm(`${amount} سکه از حساب ${user.username} کم شود؟`)) {
-    return;
-  }
-
-  try {
-    const data = await api(
-      `/api/admin/users/${id}/deduct-credits`,
-      {
-        method: "POST",
-        body: JSON.stringify({ amount })
-      }
-    );
-
-    showMessage(data.message);
-    await loadUsers();
-  } catch (error) {
-    showMessage(error.message, "error");
-  }
-}
-
-async function deleteUser(id) {
-  const user = users.find(u => Number(u.id) === Number(id));
-  if (!user) return;
-
-  if (!confirm(
-    `حساب ${user.username} و اطلاعات مرتبط با آن حذف شود؟ این کار برگشت‌پذیر نیست.`
-  )) return;
-
-  try {
-    const data = await api(`/api/admin/users/${id}`, {
-      method: "DELETE"
-    });
-
-    showMessage(data.message);
-    await loadUsers();
-  } catch (error) {
-    showMessage(error.message, "error");
-  }
-}
-
-$("search").addEventListener("input", renderUsers);
-
-loadUsers();
+const $=id=>document.getElementById(id);
+let users=[];
+function show(message,isError=false){const el=$('notice');el.textContent=message;el.className='notice'+(isError?' error':'');el.style.display='block';}
+async function api(url,options={}){const response=await fetch(url,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});let data={};try{data=await response.json()}catch{}if(!response.ok||data.success===false)throw new Error(data.message||data.error||'درخواست انجام نشد');return data;}
+function safe(value){return String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){const q=$('search').value.trim().toLowerCase();const filtered=users.filter(u=>[u.full_name,u.username,u.mobile].some(v=>String(v||'').toLowerCase().includes(q)));$('total').textContent=users.length.toLocaleString('fa-IR');$('active').textContent=users.filter(u=>Number(u.is_active)===1).length.toLocaleString('fa-IR');$('credits').textContent=users.reduce((sum,u)=>sum+Number(u.credits||0),0).toLocaleString('fa-IR');
+if(!filtered.length){$('users').innerHTML='<tr><td colspan="7" class="empty">کاربری پیدا نشد.</td></tr>';return;}
+$('users').innerHTML=filtered.map(u=>{const id=Number(u.id);const active=Number(u.is_active)===1;let date='—';if(u.created_at){const d=new Date(String(u.created_at).replace(' ','T')+'Z');if(!isNaN(d))date=d.toLocaleDateString('fa-IR');}
+return `<tr><td>${safe(u.full_name||'بدون نام')}</td><td>${safe(u.username)}</td><td>${safe(u.mobile)}</td><td>${Number(u.credits||0).toLocaleString('fa-IR')}</td><td><span class="pill ${active?'on':'off'}">${active?'فعال':'غیرفعال'}</span></td><td>${safe(date)}</td><td><div class="actions"><button class="${active?'secondary':'success'}" onclick="toggleUser(${id},${active?0:1})">${active?'غیرفعال‌کردن':'فعال‌کردن'}</button><button onclick="changeCredits(${id},'add')">افزودن سکه</button><button class="secondary" onclick="changeCredits(${id},'deduct')">کسر سکه</button><button class="danger" onclick="deleteUser(${id})">حذف</button></div></td></tr>`}).join('');}
+async function load(){try{const auth=await api('/api/admin/me');if(auth.authenticated===false||auth.is_admin===false){location.href='/admin.html';return;}const data=await api('/api/admin/users');users=Array.isArray(data.users)?data.users:[];render();}catch(e){show(e.message+'؛ دوباره وارد پنل مدیریت شوید.',true);$('users').innerHTML='<tr><td colspan="7" class="empty">دریافت اطلاعات ناموفق بود.</td></tr>';}}
+async function toggleUser(id,is_active){try{await api(`/api/admin/users/${id}/status`,{method:'POST',body:JSON.stringify({is_active})});show('وضعیت حساب کاربر تغییر کرد.');await load();}catch(e){show(e.message,true);}}
+async function changeCredits(id,mode){const raw=prompt(mode==='add'?'چند سکه به حساب اضافه شود؟':'چند سکه از حساب کسر شود؟');if(raw===null)return;const amount=Number(raw);if(!Number.isInteger(amount)||amount<=0){show('لطفاً تعداد سکه را به‌صورت عدد صحیح و بیشتر از صفر وارد کنید.',true);return;}try{const path=mode==='add'?'credits':'deduct-credits';await api(`/api/admin/users/${id}/${path}`,{method:'POST',body:JSON.stringify({amount})});show(mode==='add'?'سکه‌ها با موفقیت اضافه شدند.':'سکه‌ها با موفقیت کسر شدند.');await load();}catch(e){show(e.message,true);}}
+async function deleteUser(id){const user=users.find(u=>Number(u.id)===id);if(!confirm(`حساب «${user?.full_name||user?.username||id}» حذف شود؟ این کار قابل بازگشت نیست.`))return;try{await api(`/api/admin/users/${id}`,{method:'DELETE'});show('حساب کاربر حذف شد.');await load();}catch(e){show(e.message,true);}}
+$('search').addEventListener('input',render);
+load();
 </script>
 </body>
-</html>
+</html>'''
+
+path = Path("/mnt/data/users.html")
+path.write_text(html, encoding="utf-8")
+print(f"فایل کامل ساخته شد: {path} — {path.stat().st_size:,} بایت")
