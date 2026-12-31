@@ -1,22 +1,15 @@
-
-const USER_COOKIE = "moeinbon_session";
-const ADMIN_COOKIE = "moeinbon_admin";
-
 const SESSION_SECONDS = 8 * 60 * 60;
+const COOKIE_NAME = "moeinbon_session";
 
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store"
-    }
-  });
-}
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
 
-function base64UrlEncode(bytes) {
+function toBase64Url(bytes) {
   let binary = "";
-  for (const byte of bytes) binary += String.fromCharCode(byte);
+
+  for (const byte of bytes) {
+    binary += String.fromCharCode(byte);
+  }
 
   return btoa(binary)
     .replace(/\+/g, "-")
@@ -24,107 +17,131 @@ function base64UrlEncode(bytes) {
     .replace(/=+$/g, "");
 }
 
-function base64UrlDecode(value) {
-  const normalized = value
+function fromBase64Url(value) {
+  const base64 = value
     .replace(/-/g, "+")
     .replace(/_/g, "/");
 
-  const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+  const padded = base64 + "=".repeat((4 - base64.length % 4) % 4);
   const binary = atob(padded);
 
   return Uint8Array.from(binary, char => char.charCodeAt(0));
 }
 
-async function sign(value, secret) {
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-
-  const signature = await crypto.subtle.sign(
-    "HMAC",
-    key,
-    new TextEncoder().encode(value)
-  );
-
-  return base64UrlEncode(new Uint8Array(signature));
-}
-
-async function verify(value, signature, secret) {
-  const expected = await sign(value, secret);
-
-  const a = new TextEncoder().encode(expected);
-  const b = new TextEncoder().encode(signature);
-
-  if (a.length !== b.length) return false;
-
-  return crypto.subtle.timingSafeEqual
-    ? crypto.subtle.timingSafeEqual(a, b)
-    : expected === signature;
-}
-
-function getCookie(request, name) {
-  const cookies = request.headers.get("Cookie") || "";
-
-  for (const part of cookies.split(";")) {
-    const index = part.indexOf("=");
-    if (index < 0) continue;
-
-    const key = part.slice(0, index).trim();
-    const value = part.slice(index + 1).trim();
-
-    if (key === name) return value;
+async function getSigningKey(secret) {
+  if (!secret || typeof secret !== "string") {
+    throw new Error("Session secret is missing.");
   }
 
-  return null;
+  return crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign", "verify"]
+  );
 }
 
-export async function createSession(
-  payload,
-  secret,
-  type = "user"
-) {
+export async function createSession(secret, type, claims = {}) {
+  if (!["admin", "user"].includes(type)) {
+    throw new Error("Invalid session type.");
+  }
+
   const now = Math.floor(Date.now() / 1000);
 
-  const session = {
-    ...payload,
+  const payload = {
     type,
     iat: now,
     exp: now + SESSION_SECONDS
   };
 
-  const encoded = base64UrlEncode(
-    new TextEncoder().encode(JSON.stringify(session))
+  if (type === "admin") {
+    if (!claims.username || typeof claims.username !== "string") {
+      throw new Error("Invalid admin username.");
+    }
+
+    payload.username = claims.username;
+  }
+
+  if (type === "user") {
+    const userId = Number(claims.userId);
+
+    if (!Number.isSafeInteger(userId) || userId <= 0) {
+      throw new Error("Invalid user ID.");
+    }
+
+    payload.userId = userId;
+  }
+
+  const encodedPayload = toBase64Url(
+    encoder.encode(JSON.stringify(payload))
   );
 
-  const signature = await sign(encoded, secret);
+  const key = await getSigningKey(secret);
 
-  return `${encoded}.${signature}`;
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    encoder.encode(encodedPayload)
+  );
+
+  return `${encodedPayload}.${toBase64Url(new Uint8Array(signature))}`;
 }
 
-export async function verifySession(token, secret, expectedType) {
-  if (!token || !secret) return null;
-
-  const parts = token.split(".");
-  if (parts.length !== 2) return null;
-
-  const [encoded, signature] = parts;
-
+export async function verifySession(secret, token, expectedType) {
   try {
-    if (!await verify(encoded, signature, secret)) return null;
+    if (
+      !token ||
+      typeof token !== "string" ||
+      !["admin", "user"].includes(expectedType)
+    ) {
+      return null;
+    }
+
+    const parts = token.split(".");
+
+    if (parts.length !== 2) return null;
+
+    const [encodedPayload, encodedSignature] = parts;
+
+    const key = await getSigningKey(secret);
+
+    const valid = await crypto.subtle.verify(
+      "HMAC",
+      key,
+      fromBase64Url(encodedSignature),
+      encoder.encode(encodedPayload)
+    );
+
+    if (!valid) return null;
 
     const payload = JSON.parse(
-      new TextDecoder().decode(base64UrlDecode(encoded))
+      decoder.decode(fromBase64Url(encodedPayload))
     );
 
     const now = Math.floor(Date.now() / 1000);
 
-    if (payload.exp <= now) return null;
-    if (payload.iat > now + 60) return null;
-    if (payload.type !== expectedType) return null;
+    if (
+      payload.type !== expectedType ||
+      !Number.isInteger(payload.iat) ||
+      !Number.isInteger(payload.exp) ||
+      payload.iat > now + 60 ||
+      payload.exp <= now ||
+      payload.exp - payload.iat > SESSION_SECONDS
+    ) {
+      return null;
+    }
+
+    if (expectedType === "admin" && !payload.username) {
+      return null;
+    }
+
+    if (
+      expectedType === "user" &&
+      (!Number.isSafeInteger(payload.userId) || payload.userId <= 0)
+    ) {
+      return null;
+    }
 
     return payload;
   } catch {
@@ -132,48 +149,47 @@ export async function verifySession(token, secret, expectedType) {
   }
 }
 
-export async function getUserSession(request, env) {
-  const token = getCookie(request, USER_COOKIE);
+function getCookie(request, name) {
+  const cookieHeader = request.headers.get("Cookie") || "";
 
-  return verifySession(
-    token,
-    env.USER_SESSION_SECRET,
-    "user"
-  );
-}
+  for (const item of cookieHeader.split(";")) {
+    const separator = item.indexOf("=");
 
-export async function getAdminSession(request, env) {
-  const token = getCookie(request, ADMIN_COOKIE);
+    if (separator === -1) continue;
 
-  return verifySession(
-    token,
-    env.USER_SESSION_SECRET,
-    "admin"
-  );
-}
+    const key = item.slice(0, separator).trim();
+    const value = item.slice(separator + 1).trim();
 
-export function clearUserSession() {
-  return new Response(JSON.stringify({ success: true }), {
-    headers: {
-      "Content-Type": "application/json",
-      "Set-Cookie": `${USER_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`,
-      "Cache-Control": "no-store"
+    if (key === name) {
+      return value;
     }
-  });
+  }
+
+  return null;
 }
 
-export function clearAdminSession() {
-  return new Response(JSON.stringify({ success: true }), {
-    headers: {
-      "Content-Type": "application/json",
-      "Set-Cookie": `${ADMIN_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`,
-      "Cache-Control": "no-store"
-    }
-  });
+export async function getAdminSession(request, secret) {
+  const token = getCookie(request, COOKIE_NAME);
+
+  return verifySession(secret, token, "admin");
 }
 
-export const SESSION_CONFIG = {
-  userCookie: USER_COOKIE,
-  adminCookie: ADMIN_COOKIE,
-  durationSeconds: SESSION_SECONDS
-};
+export async function getUserSession(request, secret) {
+  const token = getCookie(request, COOKIE_NAME);
+
+  return verifySession(secret, token, "user");
+}
+
+export function setSessionCookie(token) {
+  return {
+    "Set-Cookie":
+      `${COOKIE_NAME}=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${SESSION_SECONDS}`
+  };
+}
+
+export function clearSessionCookie() {
+  return {
+    "Set-Cookie":
+      `${COOKIE_NAME}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`
+  };
+}
