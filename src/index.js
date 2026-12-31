@@ -345,7 +345,94 @@ export default {
           }, 500);
         }
       }
+```js
+      // کاهش سکه کاربر توسط مدیر
+      const deductCreditMatch =
+        path.match(/^\/api\/admin\/users\/(\d+)\/deduct-credits$/);
 
+      if (
+        deductCreditMatch &&
+        request.method === "POST"
+      ) {
+        try {
+          const userId = Number(deductCreditMatch[1]);
+
+          if (!Number.isSafeInteger(userId) || userId <= 0) {
+            return json({
+              success: false,
+              message: "شناسه کاربر نامعتبر است."
+            }, 400);
+          }
+
+          const body = await request.json();
+          const amount = Number(body.amount);
+
+          if (
+            !Number.isSafeInteger(amount) ||
+            amount <= 0 ||
+            amount > 1000000
+          ) {
+            return json({
+              success: false,
+              message: "مقدار کاهش سکه نامعتبر است."
+            }, 400);
+          }
+
+          const result = await env.DB.prepare(
+            `UPDATE users
+             SET credits = credits - ?
+             WHERE id = ? AND credits >= ?`
+          ).bind(amount, userId, amount).run();
+
+          if (!result.meta.changes) {
+            const user = await env.DB.prepare(
+              "SELECT id, credits FROM users WHERE id = ?"
+            ).bind(userId).first();
+
+            if (!user) {
+              return json({
+                success: false,
+                message: "کاربر پیدا نشد."
+              }, 404);
+            }
+
+            return json({
+              success: false,
+              message: "موجودی کاربر برای این کاهش کافی نیست."
+            }, 400);
+          }
+
+          const user = await env.DB.prepare(
+            "SELECT credits FROM users WHERE id = ?"
+          ).bind(userId).first();
+
+          await env.DB.prepare(
+            `INSERT INTO wallet_transactions
+             (user_id, amount, balance_after, type, description)
+             VALUES (?, ?, ?, ?, ?)`
+          ).bind(
+            userId,
+            -amount,
+            Number(user.credits),
+            "admin_deduction",
+            "کاهش سکه توسط مدیر"
+          ).run();
+
+          return json({
+            success: true,
+            message: "سکه‌های کاربر با موفقیت کاهش یافت.",
+            credits: Number(user.credits)
+          });
+
+        } catch {
+          return json({
+            success: false,
+            message: "خطا در کاهش سکه‌ها."
+          }, 500);
+        }
+      }
+
+```
       // حذف حساب کاربر
       const deleteUserMatch =
         path.match(/^\/api\/admin\/users\/(\d+)$/);
