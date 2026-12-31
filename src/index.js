@@ -249,13 +249,13 @@ export default {
         });
       }
 
-      // دریافت فهرست کاربران
+      // دریافت فهرست کاربران همراه وضعیت حساب
       if (
         path === "/api/admin/users" &&
         request.method === "GET"
       ) {
         const result = await env.DB.prepare(
-          `SELECT id, username, credits, created_at
+          `SELECT id, username, credits, created_at, is_active
            FROM users
            ORDER BY id DESC`
         ).all();
@@ -264,6 +264,60 @@ export default {
           success: true,
           users: result.results || []
         });
+      }
+
+      // فعال یا غیرفعال کردن حساب کاربر
+      const userStatusMatch =
+        path.match(/^\/api\/admin\/users\/(\d+)\/status$/);
+
+      if (
+        userStatusMatch &&
+        request.method === "POST"
+      ) {
+        try {
+          const userId = Number(userStatusMatch[1]);
+
+          if (!Number.isSafeInteger(userId) || userId <= 0) {
+            return json({
+              success: false,
+              message: "شناسه کاربر نامعتبر است."
+            }, 400);
+          }
+
+          const body = await request.json();
+          const isActive = body.is_active;
+
+          if (isActive !== 0 && isActive !== 1) {
+            return json({
+              success: false,
+              message: "وضعیت حساب نامعتبر است."
+            }, 400);
+          }
+
+          const result = await env.DB.prepare(
+            "UPDATE users SET is_active = ? WHERE id = ?"
+          ).bind(isActive, userId).run();
+
+          if (!result.meta.changes) {
+            return json({
+              success: false,
+              message: "کاربر پیدا نشد."
+            }, 404);
+          }
+
+          return json({
+            success: true,
+            message: isActive === 1
+              ? "حساب کاربر فعال شد."
+              : "حساب کاربر غیرفعال شد.",
+            is_active: isActive
+          });
+        } catch {
+          return json({
+            success: false,
+            message: "خطا در تغییر وضعیت حساب."
+          }, 500);
+        }
       }
 
       // شارژ سکه کاربر
@@ -345,7 +399,7 @@ export default {
           }, 500);
         }
       }
-```js
+
       // کاهش سکه کاربر توسط مدیر
       const deductCreditMatch =
         path.match(/^\/api\/admin\/users\/(\d+)\/deduct-credits$/);
@@ -423,7 +477,6 @@ export default {
             message: "سکه‌های کاربر با موفقیت کاهش یافت.",
             credits: Number(user.credits)
           });
-
         } catch {
           return json({
             success: false,
@@ -432,7 +485,6 @@ export default {
         }
       }
 
-```
       // حذف حساب کاربر
       const deleteUserMatch =
         path.match(/^\/api\/admin\/users\/(\d+)$/);
